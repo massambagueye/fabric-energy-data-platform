@@ -250,8 +250,6 @@ execution commands will be documented as the project progresses.
 Data Engineer | Analytics Engineer | Azure & Microsoft Fabric  
 Python, SQL, dbt, Snowflake | Data & Cloud Consultant and Trainer
 
-[LinkedIn](https://www.linkedin.com/in/massambagueye/)
-
 ## License
 
 This project is licensed under the MIT License.
