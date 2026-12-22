@@ -44,36 +44,7 @@ pipelines, data quality and business intelligence.
 
 The platform follows a Medallion Lakehouse architecture,
 organized into Bronze, Silver and Gold layers.
-
-```mermaid
-flowchart TD
-    A[RTE API] --> E[Fabric Data Factory]
-    B[GRDF Open Data] --> E
-    C[Enedis Open Data] --> E
-    D[Open-Meteo API] --> E
-
-    E --> F[OneLake - Bronze]
-    F --> G[PySpark Transformation]
-    G --> H[OneLake - Silver]
-    H --> I[Data Quality and Modeling]
-    I --> J[OneLake - Gold]
-    J --> K[Semantic Model]
-    K --> L[Power BI]
-
-    M[Orchestration and Monitoring] -.-> E
-    M -.-> G
-    M -.-> I
-
-    N[Git and CI/CD] -.-> E
-    N -.-> G
-    N -.-> J
-
-    style F fill:#CD7F32,color:#fff
-    style H fill:#A0A0A0,color:#fff
-    style J fill:#D4AF37,color:#000
-    style E fill:#0078D4,color:#fff
-    style L fill:#F2C811,color:#000
-```
+![Energy Data Platform Architecture](architecture/energy-platform-architecture.png)
 
 ### Bronze Layer
 
