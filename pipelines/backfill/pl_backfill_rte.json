@@ -1,0 +1,67 @@
+{
+    "name": "pl_backfill_rte",
+    "objectId": "bfe4dc28-96de-4fbb-81d2-ec4a0168e383",
+    "properties": {
+        "activities": [
+            {
+                "name": "foreach_day",
+                "description": "Iterate over each day of the historical period",
+                "type": "ForEach",
+                "dependsOn": [],
+                "typeProperties": {
+                    "items": {
+                        "value": "@range(\n    0,\n    div(\n        sub(\n            ticks(pipeline().parameters.end_date),\n            ticks(pipeline().parameters.start_date)\n        ),\n        864000000000\n    )\n)",
+                        "type": "Expression"
+                    },
+                    "isSequential": true,
+                    "activities": [
+                        {
+                            "name": "invoke_daily_ingestion",
+                            "description": "Execute the daily RTE Bronze ingestion pipeline for each date in the historical period",
+                            "type": "InvokePipeline",
+                            "dependsOn": [],
+                            "policy": {
+                                "timeout": "0.00:20:00",
+                                "retry": 0,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "typeProperties": {
+                                "waitOnCompletion": true,
+                                "operationType": "InvokeFabricPipeline",
+                                "pipelineId": "0b89ecb8-316b-4835-9b30-5aef0d6fe268",
+                                "workspaceId": "f0876088-22b5-4e2d-95ef-a3a4a595fef7",
+                                "parameters": {
+                                    "start_date": {
+                                        "value": "@addDays(pipeline().parameters.start_date, item(), 'yyyy-MM-dd')",
+                                        "type": "Expression"
+                                    },
+                                    "end_date": {
+                                        "value": "@addDays(pipeline().parameters.start_date, add(item(), 1), 'yyyy-MM-dd')",
+                                        "type": "Expression"
+                                    }
+                                }
+                            },
+                            "externalReferences": {
+                                "connection": "1260f6a0-c31b-46b6-ad7c-66559d217d5b"
+                            }
+                        }
+                    ]
+                }
+            }
+        ],
+        "parameters": {
+            "start_date": {
+                "type": "string",
+                "defaultValue": "2025-01-01"
+            },
+            "end_date": {
+                "type": "string",
+                "defaultValue": "2025-01-08"
+            }
+        },
+        "lastModifiedByObjectId": "a43bbd44-7828-42a1-8f7e-9f0846c51884",
+        "lastPublishTime": "2026-12-28T03:53:41Z"
+    }
+}

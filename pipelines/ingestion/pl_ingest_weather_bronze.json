@@ -1,0 +1,109 @@
+{
+    "name": "pl_ingest_weather_bronze",
+    "objectId": "974f23be-a99b-4f68-918d-4f9fc3857996",
+    "properties": {
+        "activities": [
+            {
+                "name": "pl_ingest_weather_bronze",
+                "description": "Ingest historical hourly weather data into the Bronze Lakehouse",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 3,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "typeProperties": {
+                    "source": {
+                        "type": "BinarySource",
+                        "storeSettings": {
+                            "type": "HttpReadSettings",
+                            "requestMethod": "GET"
+                        },
+                        "formatSettings": {
+                            "type": "BinaryReadSettings"
+                        },
+                        "datasetSettings": {
+                            "annotations": [],
+                            "type": "Binary",
+                            "typeProperties": {
+                                "location": {
+                                    "type": "HttpServerLocation",
+                                    "relativeUrl": {
+                                        "value": "@concat(     '/v1/archive?latitude=',     pipeline().parameters.latitude,     '&longitude=',     pipeline().parameters.longitude,     '&start_date=',     pipeline().parameters.start_date,     '&end_date=',     addDays(pipeline().parameters.end_date, -1, 'yyyy-MM-dd'),     '&hourly=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m&timezone=GMT' )",
+                                        "type": "Expression"
+                                    }
+                                }
+                            },
+                            "externalReferences": {
+                                "connection": "f7e9c063-9d40-402b-8047-3915353b0e7e"
+                            }
+                        }
+                    },
+                    "sink": {
+                        "type": "BinarySink",
+                        "storeSettings": {
+                            "type": "LakehouseWriteSettings"
+                        },
+                        "datasetSettings": {
+                            "annotations": [],
+                            "linkedService": {
+                                "name": "lh_energy_bronze",
+                                "properties": {
+                                    "annotations": [],
+                                    "type": "Lakehouse",
+                                    "typeProperties": {
+                                        "workspaceId": "f0876088-22b5-4e2d-95ef-a3a4a595fef7",
+                                        "artifactId": "d0dd9864-8c1c-4e15-818a-afd88a87c5a0",
+                                        "rootFolder": "Files"
+                                    }
+                                }
+                            },
+                            "type": "Binary",
+                            "typeProperties": {
+                                "location": {
+                                    "type": "LakehouseLocation",
+                                    "fileName": {
+                                        "value": "@concat(\n    'weather_',\n    pipeline().parameters.city,\n    '_',\n    pipeline().RunId,\n    '.json'\n)",
+                                        "type": "Expression"
+                                    },
+                                    "folderPath": {
+                                        "value": "@concat(\n    'weather/historical/city=',\n    pipeline().parameters.city,\n    '/start_date=',\n    pipeline().parameters.start_date\n)",
+                                        "type": "Expression"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "enableStaging": false
+                }
+            }
+        ],
+        "parameters": {
+            "city": {
+                "type": "string",
+                "defaultValue": "paris"
+            },
+            "latitude": {
+                "type": "string",
+                "defaultValue": "48.8566"
+            },
+            "longitude": {
+                "type": "string",
+                "defaultValue": "2.3522"
+            },
+            "start_date": {
+                "type": "string",
+                "defaultValue": "2025-01-01"
+            },
+            "end_date": {
+                "type": "string",
+                "defaultValue": "2025-01-08"
+            }
+        },
+        "lastModifiedByObjectId": "a43bbd44-7828-42a1-8f7e-9f0846c51884",
+        "lastPublishTime": "2026-12-28T15:03:50Z"
+    }
+}

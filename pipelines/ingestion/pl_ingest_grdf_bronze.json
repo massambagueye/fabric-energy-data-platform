@@ -1,0 +1,83 @@
+{
+    "name": "pl_ingest_grdf_bronze",
+    "objectId": "1a01ac57-0351-4ef1-8c49-3e3ddee1d657",
+    "properties": {
+        "activities": [
+            {
+                "name": "copy_grdf_consumption_raw",
+                "type": "Copy",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.00:10:00",
+                    "retry": 3,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "typeProperties": {
+                    "source": {
+                        "type": "BinarySource",
+                        "storeSettings": {
+                            "type": "HttpReadSettings",
+                            "requestMethod": "GET"
+                        },
+                        "formatSettings": {
+                            "type": "BinaryReadSettings"
+                        },
+                        "datasetSettings": {
+                            "annotations": [],
+                            "type": "Binary",
+                            "typeProperties": {
+                                "location": {
+                                    "type": "HttpServerLocation",
+                                    "relativeUrl": "/api/explore/v2.1/catalog/datasets/consommation-annuelle-de-gaz-par-region-et-code-naf/exports/json"
+                                }
+                            },
+                            "externalReferences": {
+                                "connection": "00a9bf36-9f16-4825-b85a-cc9776fa1534"
+                            }
+                        }
+                    },
+                    "sink": {
+                        "type": "BinarySink",
+                        "storeSettings": {
+                            "type": "LakehouseWriteSettings"
+                        },
+                        "datasetSettings": {
+                            "annotations": [],
+                            "linkedService": {
+                                "name": "lh_energy_bronze",
+                                "properties": {
+                                    "annotations": [],
+                                    "type": "Lakehouse",
+                                    "typeProperties": {
+                                        "workspaceId": "f0876088-22b5-4e2d-95ef-a3a4a595fef7",
+                                        "artifactId": "d0dd9864-8c1c-4e15-818a-afd88a87c5a0",
+                                        "rootFolder": "Files"
+                                    }
+                                }
+                            },
+                            "type": "Binary",
+                            "typeProperties": {
+                                "location": {
+                                    "type": "LakehouseLocation",
+                                    "fileName": {
+                                        "value": "@concat('grdf_consumption_', pipeline().RunId, '.json')",
+                                        "type": "Expression"
+                                    },
+                                    "folderPath": {
+                                        "value": "@concat('grdf/gas_consumption/ingestion_date=', formatDateTime(utcNow(), 'yyyy-MM-dd'))",
+                                        "type": "Expression"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "enableStaging": false
+                }
+            }
+        ],
+        "lastModifiedByObjectId": "a43bbd44-7828-42a1-8f7e-9f0846c51884",
+        "lastPublishTime": "2026-12-28T13:14:57Z"
+    }
+}

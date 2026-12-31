@@ -1,0 +1,124 @@
+{
+    "name": "pl_backfill_weather",
+    "objectId": "01977b43-b29a-4fda-a8aa-22170f564cda",
+    "properties": {
+        "activities": [
+            {
+                "name": "foreach_city",
+                "description": "Iterate over configured weather locations",
+                "type": "ForEach",
+                "dependsOn": [],
+                "typeProperties": {
+                    "items": {
+                        "value": "@pipeline().parameters.locations",
+                        "type": "Expression"
+                    },
+                    "isSequential": true,
+                    "activities": [
+                        {
+                            "name": "invoke_weather_ingestion",
+                            "description": "Execute historical weather ingestion for the selected city and date range",
+                            "type": "InvokePipeline",
+                            "dependsOn": [],
+                            "policy": {
+                                "timeout": "0.00:20:00",
+                                "retry": 0,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "typeProperties": {
+                                "waitOnCompletion": true,
+                                "operationType": "InvokeFabricPipeline",
+                                "pipelineId": "974f23be-a99b-4f68-918d-4f9fc3857996",
+                                "workspaceId": "f0876088-22b5-4e2d-95ef-a3a4a595fef7",
+                                "parameters": {
+                                    "city": {
+                                        "value": "@item().city",
+                                        "type": "Expression"
+                                    },
+                                    "latitude": {
+                                        "value": "@item().latitude",
+                                        "type": "Expression"
+                                    },
+                                    "longitude": {
+                                        "value": "@item().longitude",
+                                        "type": "Expression"
+                                    },
+                                    "start_date": {
+                                        "value": "@pipeline().parameters.start_date",
+                                        "type": "Expression"
+                                    },
+                                    "end_date": {
+                                        "value": "@pipeline().parameters.end_date",
+                                        "type": "Expression"
+                                    }
+                                }
+                            },
+                            "externalReferences": {
+                                "connection": "1260f6a0-c31b-46b6-ad7c-66559d217d5b"
+                            }
+                        }
+                    ]
+                }
+            }
+        ],
+        "parameters": {
+            "start_date": {
+                "type": "string",
+                "defaultValue": "2025-01-01"
+            },
+            "end_date": {
+                "type": "string",
+                "defaultValue": "2025-01-08"
+            },
+            "locations": {
+                "type": "array",
+                "defaultValue": [
+                    {
+                        "city": "paris",
+                        "latitude": "48.8566",
+                        "longitude": "2.3522"
+                    },
+                    {
+                        "city": "lyon",
+                        "latitude": "45.7640",
+                        "longitude": "4.8357"
+                    },
+                    {
+                        "city": "marseille",
+                        "latitude": "43.2965",
+                        "longitude": "5.3698"
+                    },
+                    {
+                        "city": "lille",
+                        "latitude": "50.6292",
+                        "longitude": "3.0573"
+                    },
+                    {
+                        "city": "nantes",
+                        "latitude": "47.2184",
+                        "longitude": "-1.5536"
+                    },
+                    {
+                        "city": "bordeaux",
+                        "latitude": "44.8378",
+                        "longitude": "-0.5792"
+                    },
+                    {
+                        "city": "toulouse",
+                        "latitude": "43.6047",
+                        "longitude": "1.4442"
+                    },
+                    {
+                        "city": "strasbourg",
+                        "latitude": "48.5734",
+                        "longitude": "7.7521"
+                    }
+                ]
+            }
+        },
+        "lastModifiedByObjectId": "a43bbd44-7828-42a1-8f7e-9f0846c51884",
+        "lastPublishTime": "2026-12-28T15:43:12Z"
+    }
+}
