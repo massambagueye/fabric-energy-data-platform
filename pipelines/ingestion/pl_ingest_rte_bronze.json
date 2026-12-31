@@ -1,97 +1,97 @@
 {
-    "name": "pl_ingest_rte_bronze",
-    "objectId": "0b89ecb8-316b-4835-9b30-5aef0d6fe268",
-    "properties": {
-        "activities": [
-            {
-                "name": "copy_rte_eco2mix_raw",
-                "description": "Ingest raw RTE eco2mix data into the Bronze Lakehouse",
-                "type": "Copy",
-                "dependsOn": [],
-                "policy": {
-                    "timeout": "0.00:10:00",
-                    "retry": 3,
-                    "retryIntervalInSeconds": 30,
-                    "secureOutput": false,
-                    "secureInput": false
-                },
-                "typeProperties": {
-                    "source": {
-                        "type": "BinarySource",
-                        "storeSettings": {
-                            "type": "HttpReadSettings",
-                            "requestMethod": "GET"
-                        },
-                        "formatSettings": {
-                            "type": "BinaryReadSettings"
-                        },
-                        "datasetSettings": {
-                            "annotations": [],
-                            "type": "Binary",
-                            "typeProperties": {
-                                "location": {
-                                    "type": "HttpServerLocation",
-                                    "relativeUrl": {
-                                        "value": "@concat(\n    '/api/explore/v2.1/catalog/datasets/eco2mix-national-cons-def/records?limit=100&timezone=UTC&order_by=date_heure%20asc&where=date_heure%20%3E%3D%20date%27',\n    pipeline().parameters.start_date,\n    '%27%20AND%20date_heure%20%3C%20date%27',\n    pipeline().parameters.end_date,\n    '%27'\n)",
-                                        "type": "Expression"
-                                    }
-                                }
-                            },
-                            "externalReferences": {
-                                "connection": "165e8509-8028-4ca4-90b6-610515569a45"
-                            }
-                        }
-                    },
-                    "sink": {
-                        "type": "BinarySink",
-                        "storeSettings": {
-                            "type": "AzureBlobStorageWriteSettings"
-                        },
-                        "datasetSettings": {
-                            "annotations": [],
-                            "linkedService": {
-                                "name": "lh_energy_bronze",
-                                "properties": {
-                                    "annotations": [],
-                                    "type": "Lakehouse",
-                                    "typeProperties": {
-                                        "workspaceId": "f0876088-22b5-4e2d-95ef-a3a4a595fef7",
-                                        "artifactId": "d0dd9864-8c1c-4e15-818a-afd88a87c5a0",
-                                        "rootFolder": "Files"
-                                    }
-                                }
-                            },
-                            "type": "Binary",
-                            "typeProperties": {
-                                "location": {
-                                    "type": "LakehouseLocation",
-                                    "fileName": {
-                                        "value": "@concat('eco2mix_', pipeline().RunId, '.json')",
-                                        "type": "Expression"
-                                    },
-                                    "folderPath": {
-                                        "value": "@concat('rte/eco2mix/date=', pipeline().parameters.start_date)",
-                                        "type": "Expression"
-                                    }
-                                }
-                            }
-                        }
-                    },
-                    "enableStaging": false
-                }
-            }
-        ],
-        "parameters": {
-            "start_date": {
-                "type": "string",
-                "defaultValue": "2026-10-29"
-            },
-            "end_date": {
-                "type": "string",
-                "defaultValue": "2026-10-30"
-            }
+  "name": "pl_ingest_rte_bronze",
+  "objectId": "${PL_INGEST_RTE_BRONZE_ID}",
+  "properties": {
+    "activities": [
+      {
+        "name": "copy_rte_eco2mix_raw",
+        "description": "Ingest raw RTE eco2mix data into the Bronze Lakehouse",
+        "type": "Copy",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.00:10:00",
+          "retry": 3,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
         },
-        "lastModifiedByObjectId": "a43bbd44-7828-42a1-8f7e-9f0846c51884",
-        "lastPublishTime": "2026-12-28T00:57:03Z"
-    }
+        "typeProperties": {
+          "source": {
+            "type": "BinarySource",
+            "storeSettings": {
+              "type": "HttpReadSettings",
+              "requestMethod": "GET"
+            },
+            "formatSettings": {
+              "type": "BinaryReadSettings"
+            },
+            "datasetSettings": {
+              "annotations": [],
+              "type": "Binary",
+              "typeProperties": {
+                "location": {
+                  "type": "HttpServerLocation",
+                  "relativeUrl": {
+                    "value": "@concat(\n    '/api/explore/v2.1/catalog/datasets/eco2mix-national-cons-def/records?limit=100&timezone=UTC&order_by=date_heure%20asc&where=date_heure%20%3E%3D%20date%27',\n    pipeline().parameters.start_date,\n    '%27%20AND%20date_heure%20%3C%20date%27',\n    pipeline().parameters.end_date,\n    '%27'\n)",
+                    "type": "Expression"
+                  }
+                }
+              },
+              "externalReferences": {
+                "connection": "${RTE_HTTP_CONNECTION_ID}"
+              }
+            }
+          },
+          "sink": {
+            "type": "BinarySink",
+            "storeSettings": {
+              "type": "AzureBlobStorageWriteSettings"
+            },
+            "datasetSettings": {
+              "annotations": [],
+              "linkedService": {
+                "name": "lh_energy_bronze",
+                "properties": {
+                  "annotations": [],
+                  "type": "Lakehouse",
+                  "typeProperties": {
+                    "workspaceId": "${FABRIC_WORKSPACE_ID}",
+                    "artifactId": "${BRONZE_LAKEHOUSE_ID}",
+                    "rootFolder": "Files"
+                  }
+                }
+              },
+              "type": "Binary",
+              "typeProperties": {
+                "location": {
+                  "type": "LakehouseLocation",
+                  "fileName": {
+                    "value": "@concat('eco2mix_', pipeline().RunId, '.json')",
+                    "type": "Expression"
+                  },
+                  "folderPath": {
+                    "value": "@concat('rte/eco2mix/date=', pipeline().parameters.start_date)",
+                    "type": "Expression"
+                  }
+                }
+              }
+            }
+          },
+          "enableStaging": false
+        }
+      }
+    ],
+    "parameters": {
+      "start_date": {
+        "type": "string",
+        "defaultValue": "2026-10-29"
+      },
+      "end_date": {
+        "type": "string",
+        "defaultValue": "2026-10-30"
+      }
+    },
+    "lastModifiedByObjectId": "${FABRIC_AUTHOR_OBJECT_ID}",
+    "lastPublishTime": "2026-12-28T00:57:03Z"
+  }
 }

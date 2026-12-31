@@ -1,83 +1,83 @@
 {
-    "name": "pl_ingest_enedis_bronze",
-    "objectId": "fb5df39d-b9ad-4ab2-aa0b-2e09151db872",
-    "properties": {
-        "activities": [
-            {
-                "name": "copy_enedis_consumption_raw",
-                "type": "Copy",
-                "dependsOn": [],
-                "policy": {
-                    "timeout": "0.10:00:00",
-                    "retry": 3,
-                    "retryIntervalInSeconds": 30,
-                    "secureOutput": false,
-                    "secureInput": false
-                },
-                "typeProperties": {
-                    "source": {
-                        "type": "BinarySource",
-                        "storeSettings": {
-                            "type": "HttpReadSettings",
-                            "requestMethod": "GET"
-                        },
-                        "formatSettings": {
-                            "type": "BinaryReadSettings"
-                        },
-                        "datasetSettings": {
-                            "annotations": [],
-                            "type": "Binary",
-                            "typeProperties": {
-                                "location": {
-                                    "type": "HttpServerLocation",
-                                    "relativeUrl": "/data-fair/api/v1/datasets/consommation-electrique-par-secteur-dactivite-region/compat-ods/exports/csv"
-                                }
-                            },
-                            "externalReferences": {
-                                "connection": "7d36f192-45c8-4cb4-b400-d656e7dc3e24"
-                            }
-                        }
-                    },
-                    "sink": {
-                        "type": "BinarySink",
-                        "storeSettings": {
-                            "type": "AzureBlobStorageWriteSettings"
-                        },
-                        "datasetSettings": {
-                            "annotations": [],
-                            "linkedService": {
-                                "name": "lh_energy_bronze",
-                                "properties": {
-                                    "annotations": [],
-                                    "type": "Lakehouse",
-                                    "typeProperties": {
-                                        "workspaceId": "f0876088-22b5-4e2d-95ef-a3a4a595fef7",
-                                        "artifactId": "d0dd9864-8c1c-4e15-818a-afd88a87c5a0",
-                                        "rootFolder": "Files"
-                                    }
-                                }
-                            },
-                            "type": "Binary",
-                            "typeProperties": {
-                                "location": {
-                                    "type": "LakehouseLocation",
-                                    "fileName": {
-                                        "value": "@concat('enedis_consumption_', pipeline().RunId, '.csv')",
-                                        "type": "Expression"
-                                    },
-                                    "folderPath": {
-                                        "value": "@concat('enedis/electricity_consumption/ingestion_date=', formatDateTime(utcNow(), 'yyyy-MM-dd'))",
-                                        "type": "Expression"
-                                    }
-                                }
-                            }
-                        }
-                    },
-                    "enableStaging": false
+  "name": "pl_ingest_enedis_bronze",
+  "objectId": "${PL_INGEST_ENEDIS_BRONZE_ID}",
+  "properties": {
+    "activities": [
+      {
+        "name": "copy_enedis_consumption_raw",
+        "type": "Copy",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.10:00:00",
+          "retry": 3,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "BinarySource",
+            "storeSettings": {
+              "type": "HttpReadSettings",
+              "requestMethod": "GET"
+            },
+            "formatSettings": {
+              "type": "BinaryReadSettings"
+            },
+            "datasetSettings": {
+              "annotations": [],
+              "type": "Binary",
+              "typeProperties": {
+                "location": {
+                  "type": "HttpServerLocation",
+                  "relativeUrl": "/data-fair/api/v1/datasets/consommation-electrique-par-secteur-dactivite-region/compat-ods/exports/csv"
                 }
+              },
+              "externalReferences": {
+                "connection": "${ENEDIS_HTTP_CONNECTION_ID}"
+              }
             }
-        ],
-        "lastModifiedByObjectId": "a43bbd44-7828-42a1-8f7e-9f0846c51884",
-        "lastPublishTime": "2026-12-28T14:01:33Z"
-    }
+          },
+          "sink": {
+            "type": "BinarySink",
+            "storeSettings": {
+              "type": "AzureBlobStorageWriteSettings"
+            },
+            "datasetSettings": {
+              "annotations": [],
+              "linkedService": {
+                "name": "lh_energy_bronze",
+                "properties": {
+                  "annotations": [],
+                  "type": "Lakehouse",
+                  "typeProperties": {
+                    "workspaceId": "${FABRIC_WORKSPACE_ID}",
+                    "artifactId": "${BRONZE_LAKEHOUSE_ID}",
+                    "rootFolder": "Files"
+                  }
+                }
+              },
+              "type": "Binary",
+              "typeProperties": {
+                "location": {
+                  "type": "LakehouseLocation",
+                  "fileName": {
+                    "value": "@concat('enedis_consumption_', pipeline().RunId, '.csv')",
+                    "type": "Expression"
+                  },
+                  "folderPath": {
+                    "value": "@concat('enedis/electricity_consumption/ingestion_date=', formatDateTime(utcNow(), 'yyyy-MM-dd'))",
+                    "type": "Expression"
+                  }
+                }
+              }
+            }
+          },
+          "enableStaging": false
+        }
+      }
+    ],
+    "lastModifiedByObjectId": "${FABRIC_AUTHOR_OBJECT_ID}",
+    "lastPublishTime": "2026-12-28T14:01:33Z"
+  }
 }
