@@ -38,20 +38,6 @@ Counts are the development snapshot validated on 30 December 2026, not permanent
 
 ![Target Energy Data Platform Architecture](architecture/energy-platform-architecture.png)
 
-The initial architecture diagram shows the target platform. The implemented flow currently follows:
-
-```mermaid
-flowchart TD
-    RTE[RTE / ODRE] --> DF[Fabric Data Factory pipelines]
-    GRDF[GRDF Open Data] --> DF
-    ENEDIS[Enedis Open Data] --> DF
-    WEATHER[Open-Meteo] --> DF
-    DF --> B[OneLake Bronze: raw files]
-    B --> S[PySpark: cleaned Silver Delta tables]
-    S --> G[PySpark: Gold facts and dimensions]
-    G --> SM[Power BI semantic model]
-    SM --> REPORT[Power BI report: five pages]
-```
 
 | Layer | Responsibility |
 |---|---|
