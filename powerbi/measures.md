@@ -1,6 +1,6 @@
 # DAX measure catalog
 
-The development semantic model contains 35 explicit measures, defined in the fact tables below. These expressions transcribe the measures configured during the development walkthrough (including the corrected thermal sensitivity measure). They are not a TMDL export and are not an automatic deployment script. If the deployed model has newer changes, reconcile this catalog with its exported metadata.
+The development semantic model contains 36 explicit measures, defined in the fact tables below. These expressions transcribe the measures configured during the development walkthrough (including the corrected thermal sensitivity measure and residual generation share). They are not a TMDL export and are not an automatic deployment script. If the deployed model has newer changes, reconcile this catalog with its exported metadata.
 
 Create or edit each measure separately in its home table. See [semantic model](../docs/semantic-model.md), [quality](../docs/data-quality.md) and [validation queries](../tests/README.md).
 
@@ -11,6 +11,17 @@ Create or edit each measure separately in its home table. See [semantic model](.
 - Humidity: numeric, 2 decimals, values on a 0–100 scale.
 - Temperature, wind, precipitation and carbon intensity: numeric, 2 decimals.
 - Shares (except humidity): custom percentage format `0.00%`, no multiplication by 100.
+
+### Display folders
+
+| Home table | Display folders (measure group) |
+|---|---|
+| `fact_weather` | Temperature; Weather Conditions; Data Quality |
+| `fact_electricity_production` | Electricity Demand; Energy Generation; Energy Mix; Carbon Intensity; Data Quality |
+| `fact_gas_consumption` | Gas Consumption; Delivery Points; Data Quality |
+| `fact_electricity_consumption` | Electricity Consumption; Consumption Sites; Thermal Sensitivity; Data Quality |
+
+Use the report's visual-level display units **None** for exact KPI card values and integer counts without automatic K/M abbreviation. Ratio values remain numeric and are formatted as percentages; hourly humidity remains numeric on the 0–100 scale.
 
 Annual consumption sums are provisional until coverage and aggregate-level overlap are verified. No measure should be used outside its natural grain merely because DAX can evaluate it.
 
@@ -81,7 +92,7 @@ Weather Observations =
 COUNTROWS(fact_weather)
 ```
 
-## RTE (16 measures)
+## RTE (17 measures)
 
 Home table: `fact_electricity_production`.
 
@@ -197,6 +208,18 @@ Nuclear share of the eight primary technologies; common observation scope requir
 ```dax
 Nuclear Share (%) =
 DIVIDE([Average Nuclear Power (MW)], [Average Total Generation (MW)])
+```
+
+### Other Generation Share (%)
+
+Residual share of the eight primary generation technologies after nuclear and wind/solar/hydro. In this snapshot, this represents gas, coal, oil and bioenergy combined. It is not a fossil-only category. Calculate it only when positive total generation is available and the underlying components have a comparable observation scope.
+
+```dax
+Other Generation Share (%) =
+IF(
+    [Average Total Generation (MW)] > 0,
+    1 - [Nuclear Share (%)] - [Wind Solar Hydro Share (%)]
+)
 ```
 
 ### Average Carbon Intensity (gCO2/kWh)
