@@ -1,0 +1,10 @@
+// Validate annual filter propagation.
+EVALUATE
+SUMMARIZECOLUMNS(
+    dim_year[year],
+    "RTE Records", [RTE Observations],
+    "GRDF Records", [GRDF Records],
+    "Enedis Records", [Enedis Records],
+    "Weather Records", [Weather Observations]
+)
+ORDER BY dim_year[year] ASC

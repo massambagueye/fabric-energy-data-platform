@@ -1,0 +1,8 @@
+// Validate weather coverage and city filtering.
+EVALUATE
+SUMMARIZECOLUMNS(
+    dim_city[city_name],
+    "Weather Records", [Weather Observations],
+    "Average Temperature", [Average Temperature (°C)]
+)
+ORDER BY dim_city[city_name] ASC

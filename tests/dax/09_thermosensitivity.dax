@@ -1,0 +1,14 @@
+// Inspect the corrected share only on covered records.
+// Expected snapshot: RES only, 12 records/year for 2021–2025.
+EVALUATE
+SUMMARIZECOLUMNS(
+    dim_year[year],
+    dim_activity[consumer_category],
+    "Covered Records",
+        COUNT(
+            fact_electricity_consumption[temperature_sensitive_consumption_mwh]
+        ),
+    "Temperature Sensitive Share",
+        [Temperature Sensitive Share (%)]
+)
+ORDER BY dim_year[year] ASC

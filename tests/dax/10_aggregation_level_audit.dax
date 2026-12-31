@@ -1,0 +1,22 @@
+// PROPOSED investigation: inspect detailed and unspecified NAF categories.
+// Not yet executed. Blank NAF is not necessarily a subtotal.
+// Reconcile with official data grain/aggregation metadata before deciding how to sum.
+EVALUATE
+SUMMARIZECOLUMNS(
+    dim_activity[source_system],
+    dim_activity[consumer_category],
+    dim_activity[sector],
+    dim_activity[naf_section],
+    dim_activity[naf_division],
+    TREATAS({2025}, dim_year[year]),
+    "GRDF Records", [GRDF Records],
+    "Enedis Records", [Enedis Records],
+    "Reported Gas MWh", [Total Gas Consumption (MWh)],
+    "Reported Electricity MWh", [Total Electricity Consumption (MWh)]
+)
+ORDER BY
+    dim_activity[source_system],
+    dim_activity[consumer_category],
+    dim_activity[sector],
+    dim_activity[naf_section],
+    dim_activity[naf_division]

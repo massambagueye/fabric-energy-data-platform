@@ -1,0 +1,24 @@
+// Check generation field availability on the same snapshot.
+EVALUATE
+ROW(
+    "Nuclear", COUNT(fact_electricity_production[nuclear_mw]),
+    "Wind", COUNT(fact_electricity_production[wind_mw]),
+    "Solar", COUNT(fact_electricity_production[solar_mw]),
+    "Hydro", COUNT(fact_electricity_production[hydro_mw]),
+    "Gas", COUNT(fact_electricity_production[gas_mw]),
+    "Coal", COUNT(fact_electricity_production[coal_mw]),
+    "Oil", COUNT(fact_electricity_production[oil_mw]),
+    "Bioenergy", COUNT(fact_electricity_production[bioenergy_mw])
+)
+
+// Inspect business measures and validate units/ranges.
+EVALUATE
+ROW(
+    "Average Demand MW", [Average Electricity Demand (MW)],
+    "Peak Demand MW", [Peak Electricity Demand (MW)],
+    "Average Generation MW", [Average Total Generation (MW)],
+    "Nuclear Share", [Nuclear Share (%)],
+    "Wind Solar Hydro Share", [Wind Solar Hydro Share (%)],
+    "Carbon Intensity", [Average Carbon Intensity (gCO2/kWh)],
+    "Estimated Demand MWh", [Estimated Electricity Demand (MWh)]
+)

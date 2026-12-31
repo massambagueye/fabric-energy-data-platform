@@ -1,0 +1,13 @@
+// Verify source-aware economic activity filters.
+EVALUATE
+SUMMARIZECOLUMNS(
+    dim_activity[source_system],
+    dim_activity[consumer_category],
+    dim_activity[sector],
+    "GRDF Records", [GRDF Records],
+    "Enedis Records", [Enedis Records]
+)
+ORDER BY
+    dim_activity[source_system],
+    dim_activity[consumer_category],
+    dim_activity[sector]

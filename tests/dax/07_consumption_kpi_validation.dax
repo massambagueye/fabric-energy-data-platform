@@ -1,0 +1,12 @@
+// Inspect reported annual gas and electricity metrics.
+// Do not treat annual totals as exhaustive before source reconciliation.
+EVALUATE
+SUMMARIZECOLUMNS(
+    dim_year[year],
+    "Gas Consumption GWh", [Total Gas Consumption (GWh)],
+    "Electricity Consumption GWh", [Total Electricity Consumption (GWh)],
+    "Gas Delivery Points", [Gas Delivery Points],
+    "Electricity Sites", [Electricity Sites],
+    "Temperature Sensitive Share", [Temperature Sensitive Share (%)]
+)
+ORDER BY dim_year[year] ASC

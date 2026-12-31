@@ -1,0 +1,10 @@
+// Reconcile the semantic model with the recorded Gold snapshot.
+EVALUATE
+UNION(
+    ROW("Indicator", "RTE Records", "Value", [RTE Observations]),
+    ROW("Indicator", "GRDF Records", "Value", [GRDF Records]),
+    ROW("Indicator", "Enedis Records", "Value", [Enedis Records]),
+    ROW("Indicator", "Weather Records", "Value", [Weather Observations]),
+    ROW("Indicator", "Actual Demand", "Value", [Actual Demand Observations]),
+    ROW("Indicator", "Complete Generation", "Value", [Complete Generation Observations])
+)

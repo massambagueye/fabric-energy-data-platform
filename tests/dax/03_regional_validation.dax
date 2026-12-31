@@ -1,0 +1,9 @@
+// Check regional fact filters.
+EVALUATE
+SUMMARIZECOLUMNS(
+    dim_region[region_code],
+    dim_region[region_name],
+    "GRDF Records", [GRDF Records],
+    "Enedis Records", [Enedis Records]
+)
+ORDER BY dim_region[region_code] ASC

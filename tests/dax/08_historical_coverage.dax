@@ -1,0 +1,12 @@
+// Detect gaps in observed annual and regional coverage.
+EVALUATE
+SUMMARIZECOLUMNS(
+    dim_year[year],
+    "GRDF Records", [GRDF Records],
+    "GRDF Regions", DISTINCTCOUNT(fact_gas_consumption[region_key]),
+    "Enedis Records", [Enedis Records],
+    "Enedis Regions", DISTINCTCOUNT(fact_electricity_consumption[region_key]),
+    "Thermosensitive Records",
+        COUNT(fact_electricity_consumption[temperature_sensitive_consumption_mwh])
+)
+ORDER BY dim_year[year] ASC
