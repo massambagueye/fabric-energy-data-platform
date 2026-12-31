@@ -1,6 +1,6 @@
 # Energy Data Platform | Microsoft Fabric
 
-![Status](https://img.shields.io/badge/Status-Analytics_Development-orange)
+![Status](https://img.shields.io/badge/Status-Analytics_Milestone_Complete-blue)
 ![Microsoft Fabric](https://img.shields.io/badge/Microsoft_Fabric-087E65)
 ![Azure ecosystem](https://img.shields.io/badge/Azure_ecosystem-0078D4)
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
@@ -13,7 +13,7 @@
 
 An end-to-end energy data platform built in Microsoft Fabric to ingest, transform, model and analyze French electricity, gas and weather data. The project demonstrates Data Engineering and Analytics Engineering practices using real open data, a Medallion Lakehouse architecture and a Power BI semantic model.
 
-**Current milestone (30 December 2026):** Bronze ingestion, Silver transformations, dimensional Gold tables and the semantic model are implemented in the development workspace. Analytical report development is next. This repository currently contains documentation and reproducible DAX validation queries; Fabric item definitions have not yet been exported or synchronized.
+**Current milestone (31 December 2026):** Bronze ingestion, Silver transformations, dimensional Gold tables, the semantic model and the five-page Power BI report are implemented in the development workspace. Report testing was completed by the project owner and the five captured report states have been reviewed. This repository contains documentation, screenshots and reproducible DAX validation queries; Fabric item definitions have not yet been exported or synchronized.
 
 ## Business objectives
 
@@ -50,7 +50,7 @@ flowchart TD
     B --> S[PySpark: cleaned Silver Delta tables]
     S --> G[PySpark: Gold facts and dimensions]
     G --> SM[Power BI semantic model]
-    SM --> REPORT[Power BI reports - next milestone]
+    SM --> REPORT[Power BI report: five pages]
 ```
 
 | Layer | Responsibility |
@@ -59,7 +59,7 @@ flowchart TD
 | Silver | Flattening, types, normalization, uniqueness and data quality |
 | Gold | Business-grain dimensions and facts; Delta Lake |
 | Semantic | Relationships, DAX measures, business-facing metadata |
-| Consumption | Interactive Power BI reports (in progress) |
+| Consumption | Five-page interactive Power BI report |
 
 ## Dimensional model
 
@@ -79,12 +79,19 @@ See the [dimensional model and relationship diagram](docs/data-modeling.md) and 
 | PySpark transformations | Four source-specific Silver notebooks |
 | Dimensional modeling | Five dimensions and four facts in Gold Delta tables |
 | Data quality | Null/key checks, deduplication, anti-join checks, Gold record counts |
-| Power BI semantic model | Nine tables, ten relationships, 35 DAX measures |
+| Power BI semantic model | Nine tables, ten relationships, 36 DAX measures |
 | Validation | Record counts, time and geography filter checks, RTE generation completeness, thermal sensitivity coverage |
-| Report, scheduling and operations | Pending report development and end-to-end production engineering |
+| Power BI reporting | Five implemented pages; captured snapshot evidence and owner-reported functional testing |
+| Scheduling and operations | End-to-end production engineering pending |
 | Git integration and CI/CD | Planned; DAX validation scripts and documentation versioned here |
 
 The RTE estimates distinguish power (MW) from energy (MWh). The generation mix uses primary technology categories, avoiding double counting of their subcategories. Enedis thermal sensitivity is calculated only on records with available relevant values. Its observed coverage is residential only (2021–2025). Annual historic snapshots are not assumed to be exhaustive; see [known limitations](docs/limitations.md).
+
+## Power BI report
+
+![Executive Overview — selected year 2025](powerbi/screenshots/01-executive-overview.webp)
+
+The five pages cover an executive overview, RTE demand and generation, reported regional consumption, city-level weather and data quality/coverage. The screenshots are from the development snapshot; each page displays its own selected context rather than a uniform period. See the [report gallery](powerbi/README.md), [report configuration](docs/powerbi-report.md) and [functional validation record](tests/report-validation.md).
 
 ## Documentation
 
@@ -98,7 +105,8 @@ Start with the [documentation index](docs/README.md).
 | Data product | [Data modeling](docs/data-modeling.md) · [Semantic model](docs/semantic-model.md) |
 | Quality and known gaps | [Data quality](docs/data-quality.md) · [Limitations](docs/limitations.md) |
 | Execution | [Orchestration (current and planned)](docs/orchestration.md) |
-| Reproducible checks | [DAX validation suite](tests/README.md) · [Measure catalog](powerbi/measures.md) |
+| Reporting | [Report gallery](powerbi/README.md) · [Report design and filters](docs/powerbi-report.md) |
+| Reproducible checks | [DAX validation suite](tests/README.md) · [Measure catalog](powerbi/measures.md) · [Report validation](tests/report-validation.md) |
 
 ## Project roadmap
 
@@ -106,14 +114,16 @@ Start with the [documentation index](docs/README.md).
 - [x] Build four Bronze source pipelines and test historical backfills
 - [x] Transform the sources into Silver Delta tables
 - [x] Build and validate Gold dimensions and facts
-- [x] Configure the Power BI semantic model and 35 DAX measures
+- [x] Configure the Power BI semantic model and 36 DAX measures
 - [x] Run snapshot data quality and semantic-filter validations
 - [ ] Verify annual data coverage and possible overlapping aggregate levels against the source datasets
-- [ ] Design and validate Power BI reports
+- [x] Design the five-page Power BI report, exercise its functionality and document screenshot evidence
+- [x] Publish the five report screenshots
+- [ ] Independently rerun dynamic report tests and reconcile annual source aggregates before production use
 - [ ] Implement automated end-to-end orchestration, incremental/idempotent refresh strategy and failure handling
 - [ ] Configure operational monitoring, automated checks and alerting
 - [ ] Export/synchronize Fabric item definitions, establish CI/CD and environment promotion
-- [ ] Complete deployment instructions and publish dashboard screenshots
+- [ ] Complete repeatable deployment instructions
 
 ## Repository layout
 
@@ -125,8 +135,8 @@ docs/           Detailed engineering documentation and ADRs
 notebooks/      Reserved for exported Fabric notebooks
 pipelines/      Reserved for exported pipeline definitions
 sql/            Reserved for SQL assets
-powerbi/        DAX measure catalog; future report/model exports
-tests/dax/      Reusable DAX validation queries
+powerbi/        Report gallery, DAX measure catalog and screenshots; future item exports
+tests/          Reusable DAX validation queries and report validation record
 config/         Future non-secret configuration templates
 infrastructure/ Future deployment assets
 monitoring/     Future monitoring assets
