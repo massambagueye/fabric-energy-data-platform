@@ -1,6 +1,6 @@
 # Known limitations and interpretation
 
-This page records active limitations rather than claiming production readiness (30 December 2026).
+This page records active limitations rather than claiming production readiness (development data snapshot: 30 December 2026; report documentation: 31 December 2026).
 
 | Limitation | Impact | Mitigation / follow-up |
 |---|---|---|
@@ -18,4 +18,4 @@ This page records active limitations rather than claiming production readiness (
 | Current deployment | Fabric definitions, exact connections and environment mapping not exported to Git | Export definitions; parameterize paths/settings; document a repeatable deployment |
 | Current operations | End-to-end scheduling, CI/CD, alerting, incremental merge/idempotency and production sizing not established | Implement and test before claiming operational readiness |
 
-Source corrections and new ingestion runs may change these findings. Snapshot tests validate transformation consistency, not all source quality or business semantics. See [quality evidence](data-quality.md) and [sources](data-sources.md).
+Source corrections and new ingestion runs may change these findings. Snapshot tests validate transformation consistency, not all source quality or business semantics. See [quality evidence](data-quality.md), [sources](data-sources.md) and [report-specific limitations](powerbi-report.md#interpretation-and-remaining-work).

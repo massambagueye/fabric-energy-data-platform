@@ -19,7 +19,7 @@ The diagram is the target architecture, not proof that monitoring or CI/CD is al
 | Semantic model | `sm_energy_analytics` |
 | Compute | Fabric Data Factory and Apache Spark with PySpark |
 | Storage | OneLake; raw source files; curated Delta tables |
-| Reporting | Power BI semantic model; reports next |
+| Reporting | `rpt_energy_analytics` — five report pages consuming `sm_energy_analytics` |
 
 OneLake paths may be addressed with ABFSS. Use environment-specific paths or controlled shortcuts/parameters; do not hardcode a real workspace GUID into reusable public code.
 
@@ -47,7 +47,7 @@ flowchart LR
 - **Silver:** standardize schema and data types, retain source provenance, validate and deduplicate.
 - **Gold:** prepare dimensions and facts at explicit business grains; preserve source differences.
 - **Semantic:** expose relationships, filter context, formatted, explicitly defined business measures.
-- **Reports:** consume the semantic model rather than building independent transformations in visuals.
+- **Reports:** consume the semantic model through the [five report pages](powerbi-report.md) rather than building independent transformations in visuals.
 
 ## Cross-cutting concerns
 

@@ -23,7 +23,7 @@ No direct fact-to-fact relationships. Do not add a second direct annual relation
 
 ## Measures and formatting
 
-Created 35 measures in the fact tables: 7 weather, 16 RTE, 5 GRDF and 7 Enedis. See the [complete measure catalog and DAX expressions](../powerbi/measures.md).
+Created 36 measures in the fact tables: 7 weather, 17 RTE, 5 GRDF and 7 Enedis (including the residual generation share added during report design). See the [complete measure catalog and DAX expressions](../powerbi/measures.md).
 
 - Energy and power: numerical, two decimal places, thousands separator.
 - Record/site/delivery-point counts: integers, thousands separator.
@@ -32,7 +32,7 @@ Created 35 measures in the fact tables: 7 weather, 16 RTE, 5 GRDF and 7 Enedis. 
 - Humidity stores a percentage on a 0–100 scale; format numerically, not as a fraction multiplied by 100.
 - Delivery points and electricity sites require exactly one year selected; across years the current measures return blank rather than summing repeat entities.
 
-Display folders and final business-field naming can be refined during report development. Raw numeric columns may remain visible for investigation, but use explicit DAX measures for report KPIs.
+The 36 measures are organized in display folders (see the [catalog](../powerbi/measures.md)). The report uses friendly visual labels while preserving DAX measure names. Raw numeric columns may remain visible for investigation, but use explicit DAX measures for report KPIs.
 
 ## Validated filter behavior
 
@@ -54,4 +54,4 @@ See [DAX validation scripts](../tests/README.md) to reproduce these controls.
 - Label thermosensitive share as residential covered-record share in this snapshot.
 - Add visible data scope/coverage notes and avoid interpreting correlation as causation.
 
-Eventually export the semantic model definition (including all relationship and measure properties) and report artifacts. DAX query tabs created in the web editor are temporary; versioned scripts are retained here.
+The five-page report `rpt_energy_analytics` is implemented and documented in [report design](powerbi-report.md). Export the semantic model definition (including all relationship and measure properties) and actual report artifacts in a later milestone; screenshots and this catalog do not constitute a deployable model. DAX query tabs created in the web editor are temporary; versioned scripts are retained here.
