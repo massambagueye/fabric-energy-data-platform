@@ -1,6 +1,6 @@
 # Semantic validation queries
 
-These read-only DAX queries are versioned because query tabs created in the Power BI web editor are temporary. They target `sm_energy_analytics` and the 35 measures documented in the [measure catalog](../powerbi/measures.md).
+These read-only DAX queries are versioned because query tabs created in the Power BI web editor are temporary. They target `sm_energy_analytics` and the 36 measures documented in the [measure catalog](../powerbi/measures.md).
 
 ## Run the checks
 
@@ -8,7 +8,7 @@ These read-only DAX queries are versioned because query tabs created in the Powe
 2. Create a query tab or select the query block to run.
 3. Paste a script and run it without additional report filters. Scripts with multiple EVALUATE statements return multiple results.
 4. Compare the output with the [recorded development evidence](../docs/data-quality.md). Investigate differences relative to the intended ingestion window. Counts may legitimately change after ingestion.
-5. Record validation outcomes before publishing analytical reports.
+5. Record validation outcomes before publishing analytical reports. See the [report validation record](report-validation.md) for the separate, manual report-level checks and captured evidence.
 
 ## Suite
 
@@ -25,4 +25,4 @@ These read-only DAX queries are versioned because query tabs created in the Powe
 | [09_thermosensitivity.dax](dax/09_thermosensitivity.dax) | Verify corrected thermal share and population | RES only, 12 rows/year, 2021–2025; shares ~15–23% |
 | [10_aggregation_level_audit.dax](dax/10_aggregation_level_audit.dax) | Inspect source-specific granularity for 2025 | **New exploratory query; not executed yet** |
 
-The first nine queries reproduce checks exercised during development. There is no automated runner or CI workflow at present. The last query is an additional proposed investigation, not a proof of non-overlapping source aggregates. Review the source contracts and reconcile totals before final publication.
+The first nine queries reproduce checks exercised during development. There is no automated runner or CI workflow at present. The last query is an additional proposed investigation, not a proof of non-overlapping source aggregates. Review the source contracts and reconcile totals before claiming comprehensive national coverage or production readiness.
