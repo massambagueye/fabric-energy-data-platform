@@ -1,0 +1,2092 @@
+createOrReplace
+
+	model Model
+		culture: en-US
+		defaultPowerBIDataSourceVersion: powerBI_V3
+		sourceQueryCulture: en-US
+		dataAccessOptions
+			legacyRedirects
+			returnErrorValuesAsNull
+
+		table dim_activity
+			lineageTag: 6b2050d4-021c-4751-98ed-71766b1eda9a
+			sourceLineageTag: [dimensions].[dim_activity]
+
+			column source_system
+				dataType: string
+				lineageTag: e3a8536f-6c64-41d3-aea9-77bff15cf48b
+				sourceLineageTag: source_system
+				summarizeBy: none
+				sourceColumn: source_system
+
+				annotation SummarizationSetBy = Automatic
+
+			column consumer_category
+				dataType: string
+				lineageTag: 48435e5e-d9fb-4b7d-bb2e-ca34c85dc6b4
+				sourceLineageTag: consumer_category
+				summarizeBy: none
+				sourceColumn: consumer_category
+
+				annotation SummarizationSetBy = Automatic
+
+			column sector
+				dataType: string
+				lineageTag: cc729513-0efc-4757-bcd6-fca2d37e44f9
+				sourceLineageTag: sector
+				summarizeBy: none
+				sourceColumn: sector
+
+				annotation SummarizationSetBy = Automatic
+
+			column naf_section
+				dataType: string
+				lineageTag: 63b3bb3c-df66-4f0a-9684-c74361bfa97b
+				sourceLineageTag: naf_section
+				summarizeBy: none
+				sourceColumn: naf_section
+
+				annotation SummarizationSetBy = Automatic
+
+			column naf_division
+				dataType: string
+				lineageTag: 5e7ef360-4be0-400d-b54e-c6edf802c1fb
+				sourceLineageTag: naf_division
+				summarizeBy: none
+				sourceColumn: naf_division
+
+				annotation SummarizationSetBy = Automatic
+
+			column activity_key
+				dataType: string
+				isHidden
+				lineageTag: 285810f8-5a37-4ff8-98ff-060ce9cad144
+				sourceLineageTag: activity_key
+				summarizeBy: none
+				sourceColumn: activity_key
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			partition dim_activity = entity
+				mode: directLake
+				source
+					entityName: dim_activity
+					schemaName: dimensions
+					expressionSource: 'DirectLake - lh_energy_gold'
+
+		table dim_city
+			lineageTag: 447095b6-e392-4375-87ec-f57cb60147e3
+			sourceLineageTag: [dimensions].[dim_city]
+
+			column city_key
+				dataType: string
+				isHidden
+				lineageTag: aef12e7c-ed14-4d9b-8579-93311a8dedef
+				sourceLineageTag: city_key
+				summarizeBy: none
+				sourceColumn: city_key
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column city_name
+				dataType: string
+				lineageTag: cfc10717-0e00-474e-a826-9cd58cf50af7
+				sourceLineageTag: city_name
+				summarizeBy: none
+				sourceColumn: city_name
+
+				annotation SummarizationSetBy = Automatic
+
+			column latitude
+				dataType: double
+				lineageTag: a18ec82f-0a6c-43ef-a8b0-e9b0a5187487
+				sourceLineageTag: latitude
+				summarizeBy: none
+				sourceColumn: latitude
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column longitude
+				dataType: double
+				lineageTag: 2a5d6411-24b6-4ef0-bbbb-34d85d76e9ec
+				sourceLineageTag: longitude
+				summarizeBy: none
+				sourceColumn: longitude
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column elevation
+				dataType: double
+				lineageTag: e7dd295a-18b6-45a3-8f45-19944af39c19
+				sourceLineageTag: elevation
+				summarizeBy: none
+				sourceColumn: elevation
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			partition dim_city = entity
+				mode: directLake
+				source
+					entityName: dim_city
+					schemaName: dimensions
+					expressionSource: 'DirectLake - lh_energy_gold'
+
+		table dim_date
+			lineageTag: 05cdfe6d-5611-4045-831f-4cc2d927efaa
+			sourceLineageTag: [dimensions].[dim_date]
+
+			column date
+				dataType: dateTime
+				formatString: General Date
+				lineageTag: 4ac2c00d-dc12-4c6d-9076-066626c45f05
+				sourceLineageTag: date
+				summarizeBy: none
+				sourceColumn: date
+
+				annotation SummarizationSetBy = Automatic
+
+			column date_key
+				dataType: int64
+				isHidden
+				formatString: 0
+				lineageTag: 4941095a-dd00-4e6d-8c3a-555bc21f7e13
+				sourceLineageTag: date_key
+				summarizeBy: none
+				sourceColumn: date_key
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column year
+				dataType: int64
+				formatString: 0
+				lineageTag: 7ddfc421-ebc3-4857-90da-45dc011d6c92
+				sourceLineageTag: year
+				summarizeBy: none
+				sourceColumn: year
+
+				annotation SummarizationSetBy = Automatic
+
+			column quarter
+				dataType: int64
+				formatString: 0
+				lineageTag: 67691e0c-b9b5-47aa-8a65-e3e46509df6a
+				sourceLineageTag: quarter
+				summarizeBy: sum
+				sourceColumn: quarter
+
+				annotation SummarizationSetBy = Automatic
+
+			column month_number
+				dataType: int64
+				formatString: 0
+				lineageTag: 8b75a8e8-a7a6-4a35-af35-606f31b224ac
+				sourceLineageTag: month_number
+				summarizeBy: sum
+				sourceColumn: month_number
+
+				annotation SummarizationSetBy = Automatic
+
+			column month_name
+				dataType: string
+				lineageTag: 7d067ca7-908d-4d01-814e-ad21fdbe64e5
+				sourceLineageTag: month_name
+				summarizeBy: none
+				sourceColumn: month_name
+
+				annotation SummarizationSetBy = Automatic
+
+			column week_number
+				dataType: int64
+				formatString: 0
+				lineageTag: 80aa9c15-7c1a-42ca-ae5c-3c983cbeba41
+				sourceLineageTag: week_number
+				summarizeBy: sum
+				sourceColumn: week_number
+
+				annotation SummarizationSetBy = Automatic
+
+			column day_of_month
+				dataType: int64
+				formatString: 0
+				lineageTag: cb78e0e0-bda7-4322-a94a-2ea028ceb8f8
+				sourceLineageTag: day_of_month
+				summarizeBy: sum
+				sourceColumn: day_of_month
+
+				annotation SummarizationSetBy = Automatic
+
+			column day_name
+				dataType: string
+				lineageTag: 6aec5426-22c4-4dc5-b751-247ff5c644cf
+				sourceLineageTag: day_name
+				summarizeBy: none
+				sourceColumn: day_name
+
+				annotation SummarizationSetBy = Automatic
+
+			column is_weekend
+				dataType: boolean
+				formatString: """TRUE"";""TRUE"";""FALSE"""
+				lineageTag: dd03d46c-1235-420b-8a63-8233cd28ae0e
+				sourceLineageTag: is_weekend
+				summarizeBy: none
+				sourceColumn: is_weekend
+
+				annotation SummarizationSetBy = Automatic
+
+			partition dim_date = entity
+				mode: directLake
+				source
+					entityName: dim_date
+					schemaName: dimensions
+					expressionSource: 'DirectLake - lh_energy_gold'
+
+		table dim_region
+			lineageTag: 4075ae67-46db-4585-aa6f-b360c9fc7f6f
+			sourceLineageTag: [dimensions].[dim_region]
+
+			column region_key
+				dataType: string
+				isHidden
+				lineageTag: c2342506-6681-4393-b69b-94bba7b8e592
+				sourceLineageTag: region_key
+				summarizeBy: none
+				sourceColumn: region_key
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column region_code
+				dataType: string
+				lineageTag: 633d07b5-f42f-4521-bf51-dcb8b4144f7a
+				sourceLineageTag: region_code
+				summarizeBy: none
+				sourceColumn: region_code
+
+				annotation SummarizationSetBy = Automatic
+
+			column region_name
+				dataType: string
+				lineageTag: 780cc6f3-7bf2-4782-9c68-31729d351c06
+				sourceLineageTag: region_name
+				summarizeBy: none
+				sourceColumn: region_name
+
+				annotation SummarizationSetBy = Automatic
+
+			column region_name_grdf
+				dataType: string
+				lineageTag: 0e06bfcd-ca6e-45d5-9836-66f07ca51e0f
+				sourceLineageTag: region_name_grdf
+				summarizeBy: none
+				sourceColumn: region_name_grdf
+
+				annotation SummarizationSetBy = Automatic
+
+			column region_name_enedis
+				dataType: string
+				lineageTag: 5910251b-9581-45dd-89d3-994b04c6bb16
+				sourceLineageTag: region_name_enedis
+				summarizeBy: none
+				sourceColumn: region_name_enedis
+
+				annotation SummarizationSetBy = Automatic
+
+			partition dim_region = entity
+				mode: directLake
+				source
+					entityName: dim_region
+					schemaName: dimensions
+					expressionSource: 'DirectLake - lh_energy_gold'
+
+		table dim_year
+			lineageTag: 24825388-da71-49a8-863b-fcd859a787de
+			sourceLineageTag: [dimensions].[dim_year]
+
+			column year_key
+				dataType: int64
+				isHidden
+				formatString: 0
+				lineageTag: e105307a-4e1e-4d75-b797-ac431dfe38a4
+				sourceLineageTag: year_key
+				summarizeBy: none
+				sourceColumn: year_key
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column year
+				dataType: int64
+				formatString: 0
+				lineageTag: 7e61b1c4-d78f-41bf-8083-f8d7cfdde746
+				sourceLineageTag: year
+				summarizeBy: sum
+				sourceColumn: year
+
+				annotation SummarizationSetBy = Automatic
+
+			column start_date
+				dataType: dateTime
+				formatString: General Date
+				lineageTag: 7e08bd38-3366-4d9a-b481-2fb7f01bb87f
+				sourceLineageTag: start_date
+				summarizeBy: none
+				sourceColumn: start_date
+
+				annotation SummarizationSetBy = Automatic
+
+			column end_date
+				dataType: dateTime
+				formatString: General Date
+				lineageTag: 1a14c062-685c-4cc3-845e-ae59c2fa51f3
+				sourceLineageTag: end_date
+				summarizeBy: none
+				sourceColumn: end_date
+
+				annotation SummarizationSetBy = Automatic
+
+			column number_of_days
+				dataType: int64
+				formatString: 0
+				lineageTag: 54d114bf-43bd-49c3-87fc-7b5b8587742d
+				sourceLineageTag: number_of_days
+				summarizeBy: sum
+				sourceColumn: number_of_days
+
+				annotation SummarizationSetBy = Automatic
+
+			column is_leap_year
+				dataType: boolean
+				formatString: """TRUE"";""TRUE"";""FALSE"""
+				lineageTag: 75a3026e-cea1-4260-bffa-59bc1740b01f
+				sourceLineageTag: is_leap_year
+				summarizeBy: none
+				sourceColumn: is_leap_year
+
+				annotation SummarizationSetBy = Automatic
+
+			partition dim_year = entity
+				mode: directLake
+				source
+					entityName: dim_year
+					schemaName: dimensions
+					expressionSource: 'DirectLake - lh_energy_gold'
+
+		/// Part de la consommation thermosensible
+		table fact_electricity_consumption
+			lineageTag: 440c08cf-9a9f-4725-ba24-bfe878b1d97e
+			sourceLineageTag: [facts].[fact_electricity_consumption]
+
+			/// Consommation électrique totale (MWh)
+			measure 'Total Electricity Consumption (MWh)' =
+					
+					SUM(fact_electricity_consumption[electricity_consumption_mwh])
+				formatString: #,0.00
+				displayFolder: Electricity Consumption
+				lineageTag: 7b362ff4-170b-4948-aad5-a36521bfef49
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			/// Consommation électrique totale (GWh)
+			measure 'Total Electricity Consumption (GWh)' =
+					
+					DIVIDE([Total Electricity Consumption (MWh)], 1000)
+				formatString: #,0.00
+				displayFolder: Electricity Consumption
+				lineageTag: 7fb49b82-61cc-482e-8e1f-83cbffffeabf
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			/// Nombre de sites
+			measure 'Electricity Sites' =
+					
+					IF(
+					    HASONEVALUE(dim_year[year_key]),
+					    SUM(fact_electricity_consumption[site_count])
+					)
+				formatString: #,0
+				displayFolder: Consumption Sites
+				lineageTag: e8bb17e8-54cd-4a91-bc52-c04548f42528
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			/// Consommation moyenne par site
+			measure 'Average Electricity Consumption per Site (MWh)' =
+					
+					DIVIDE(
+					    [Total Electricity Consumption (MWh)],
+					    [Electricity Sites]
+					)
+				formatString: #,0.00
+				displayFolder: Consumption Sites
+				lineageTag: 141fe4d3-d2a5-4f15-8808-ab85ba7d16d9
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			/// Consommation thermosensible
+			measure 'Temperature Sensitive Consumption (MWh)' =
+					
+					SUM(
+					    fact_electricity_consumption[temperature_sensitive_consumption_mwh]
+					)
+				formatString: #,0.00
+				displayFolder: Thermal Sensitivity
+				lineageTag: f647d939-b6fe-4f99-955a-95be874183de
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			/// Part de la consommation thermosensible
+			measure 'Temperature Sensitive Share (%)' =
+					
+					VAR CoveredRows =
+					    FILTER(
+					        fact_electricity_consumption,
+					        NOT ISBLANK(
+					            fact_electricity_consumption[temperature_sensitive_consumption_mwh]
+					        ) &&
+					        NOT ISBLANK(
+					            fact_electricity_consumption[electricity_consumption_mwh]
+					        )
+					    )
+					RETURN
+					    DIVIDE(
+					        SUMX(
+					            CoveredRows,
+					            fact_electricity_consumption[temperature_sensitive_consumption_mwh]
+					        ),
+					        SUMX(
+					            CoveredRows,
+					            fact_electricity_consumption[electricity_consumption_mwh]
+					        )
+					    )
+				formatString: 0.00%
+				displayFolder: Thermal Sensitivity
+				lineageTag: 05c8c201-700a-4dd3-83ee-f32fba011e09
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+				annotation PBI_FormatHint = {"isCustom":true}
+
+			/// Nombre d'enregistrements Enedis
+			measure 'Enedis Records' =
+					
+					COUNTROWS(fact_electricity_consumption)
+				formatString: #,0
+				displayFolder: Data Quality
+				lineageTag: 6d867d0a-a313-4272-8206-4986e08ec29b
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			column year_key
+				dataType: int64
+				isHidden
+				formatString: 0
+				lineageTag: 542fa14e-66f0-4306-836b-6aa3cbcfbd7c
+				sourceLineageTag: year_key
+				summarizeBy: none
+				sourceColumn: year_key
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column region_key
+				dataType: string
+				isHidden
+				lineageTag: 8a2fecc5-6f84-4995-aee1-ef1f8e4bb4f6
+				sourceLineageTag: region_key
+				summarizeBy: none
+				sourceColumn: region_key
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column activity_key
+				dataType: string
+				isHidden
+				lineageTag: fb841c2e-08fb-416e-9fd1-301d74ef4575
+				sourceLineageTag: activity_key
+				summarizeBy: none
+				sourceColumn: activity_key
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column site_count
+				dataType: int64
+				formatString: 0
+				lineageTag: 31579a5d-e6ef-4518-bbdf-fcf8502a25e4
+				sourceLineageTag: site_count
+				summarizeBy: sum
+				sourceColumn: site_count
+
+				annotation SummarizationSetBy = Automatic
+
+			column electricity_consumption_mwh
+				dataType: double
+				lineageTag: 56258d19-43c8-4664-9a60-968ba49b6886
+				sourceLineageTag: electricity_consumption_mwh
+				summarizeBy: sum
+				sourceColumn: electricity_consumption_mwh
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column average_consumption_mwh
+				dataType: double
+				lineageTag: a3be43d1-029a-4431-8976-76a7979e40a4
+				sourceLineageTag: average_consumption_mwh
+				summarizeBy: sum
+				sourceColumn: average_consumption_mwh
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column suppressed_grid_count
+				dataType: int64
+				formatString: 0
+				lineageTag: 586060a4-9f0b-4fd2-b677-aa5437d6247b
+				sourceLineageTag: suppressed_grid_count
+				summarizeBy: sum
+				sourceColumn: suppressed_grid_count
+
+				annotation SummarizationSetBy = Automatic
+
+			column temperature_sensitive_share
+				dataType: double
+				lineageTag: 473d51d7-34ed-42cb-8262-72d345abcb59
+				sourceLineageTag: temperature_sensitive_share
+				summarizeBy: sum
+				sourceColumn: temperature_sensitive_share
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column temperature_sensitive_consumption_mwh
+				dataType: double
+				lineageTag: 6eb3a4ee-e44e-4dcf-ac79-ecbe30bb3085
+				sourceLineageTag: temperature_sensitive_consumption_mwh
+				summarizeBy: sum
+				sourceColumn: temperature_sensitive_consumption_mwh
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column non_temperature_sensitive_consumption_mwh
+				dataType: double
+				lineageTag: 8f5961c5-d616-4cf2-abd8-4a956a8f0ee6
+				sourceLineageTag: non_temperature_sensitive_consumption_mwh
+				summarizeBy: sum
+				sourceColumn: non_temperature_sensitive_consumption_mwh
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column total_temperature_sensitivity_kwh_dju
+				dataType: double
+				lineageTag: 4d0c7ad0-d899-4c6e-8136-93f783f5a58a
+				sourceLineageTag: total_temperature_sensitivity_kwh_dju
+				summarizeBy: sum
+				sourceColumn: total_temperature_sensitivity_kwh_dju
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column climate_adjusted_consumption_mwh
+				dataType: double
+				lineageTag: 374d0591-3f4c-4e78-978d-72c6a90490e2
+				sourceLineageTag: climate_adjusted_consumption_mwh
+				summarizeBy: sum
+				sourceColumn: climate_adjusted_consumption_mwh
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column average_temperature_sensitive_consumption_mwh
+				dataType: double
+				lineageTag: c709a16f-0d11-450d-9005-881148fd16d5
+				sourceLineageTag: average_temperature_sensitive_consumption_mwh
+				summarizeBy: sum
+				sourceColumn: average_temperature_sensitive_consumption_mwh
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column average_non_temperature_sensitive_consumption_mwh
+				dataType: double
+				lineageTag: 20f55b80-8e14-427d-a722-240f5a77a077
+				sourceLineageTag: average_non_temperature_sensitive_consumption_mwh
+				summarizeBy: sum
+				sourceColumn: average_non_temperature_sensitive_consumption_mwh
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column average_temperature_sensitivity_kwh_dju
+				dataType: double
+				lineageTag: 0a7941c0-f5af-4921-8d59-3da3bd80336e
+				sourceLineageTag: average_temperature_sensitivity_kwh_dju
+				summarizeBy: sum
+				sourceColumn: average_temperature_sensitivity_kwh_dju
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column average_climate_adjusted_consumption_mwh
+				dataType: double
+				lineageTag: d6fa6218-2c5a-4ce7-9a90-2e71209783a8
+				sourceLineageTag: average_climate_adjusted_consumption_mwh
+				summarizeBy: sum
+				sourceColumn: average_climate_adjusted_consumption_mwh
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column dju_a_tr
+				dataType: double
+				lineageTag: f38532a3-5628-4892-872d-9e4d3b25cd10
+				sourceLineageTag: dju_a_tr
+				summarizeBy: sum
+				sourceColumn: dju_a_tr
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column dju_a_tn
+				dataType: double
+				lineageTag: 2701d0fa-ab73-4931-9a06-054e2b3cafa8
+				sourceLineageTag: dju_a_tn
+				summarizeBy: sum
+				sourceColumn: dju_a_tn
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column nombre_d_habitants
+				dataType: double
+				lineageTag: 68008208-b7da-4728-af09-36e204717ec1
+				sourceLineageTag: nombre_d_habitants
+				summarizeBy: sum
+				sourceColumn: nombre_d_habitants
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column taux_de_logements_collectifs
+				dataType: double
+				lineageTag: c23ed415-4e7e-4b5a-82c6-678644f048cb
+				sourceLineageTag: taux_de_logements_collectifs
+				summarizeBy: sum
+				sourceColumn: taux_de_logements_collectifs
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column taux_de_residences_principales
+				dataType: double
+				lineageTag: d8db2239-3bfc-47a9-9b70-ba912d156dc7
+				sourceLineageTag: taux_de_residences_principales
+				summarizeBy: sum
+				sourceColumn: taux_de_residences_principales
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column superficie_des_logements_30_m2
+				dataType: double
+				lineageTag: 4b98677f-3a1e-4cd9-bb17-1b48dcf9a2d3
+				sourceLineageTag: superficie_des_logements_30_m2
+				summarizeBy: sum
+				sourceColumn: superficie_des_logements_30_m2
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column superficie_des_logements_30_a_40_m2
+				dataType: double
+				lineageTag: 77f498c7-7ea5-4d92-84ac-c19c23353748
+				sourceLineageTag: superficie_des_logements_30_a_40_m2
+				summarizeBy: sum
+				sourceColumn: superficie_des_logements_30_a_40_m2
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column superficie_des_logements_40_a_60_m2
+				dataType: double
+				lineageTag: a91972ec-957d-4a8c-97ab-bf52caf7dd73
+				sourceLineageTag: superficie_des_logements_40_a_60_m2
+				summarizeBy: sum
+				sourceColumn: superficie_des_logements_40_a_60_m2
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column superficie_des_logements_60_a_80_m2
+				dataType: double
+				lineageTag: fb19e30c-b88f-4d47-8d29-c2c3c0425f8b
+				sourceLineageTag: superficie_des_logements_60_a_80_m2
+				summarizeBy: sum
+				sourceColumn: superficie_des_logements_60_a_80_m2
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column superficie_des_logements_80_a_100_m2
+				dataType: double
+				lineageTag: 78ef3f74-f03c-4875-8234-1304ce27de2f
+				sourceLineageTag: superficie_des_logements_80_a_100_m2
+				summarizeBy: sum
+				sourceColumn: superficie_des_logements_80_a_100_m2
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column superficie_des_logements_100_m2
+				dataType: double
+				lineageTag: c68ca782-4f25-4ad1-b1cc-92c86eefdbe8
+				sourceLineageTag: superficie_des_logements_100_m2
+				summarizeBy: sum
+				sourceColumn: superficie_des_logements_100_m2
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column residences_principales_avant_1919
+				dataType: double
+				lineageTag: c926e2c7-0208-4e58-a3f8-2a3fa81b721f
+				sourceLineageTag: residences_principales_avant_1919
+				summarizeBy: sum
+				sourceColumn: residences_principales_avant_1919
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column residences_principales_de_1919_a_1945
+				dataType: double
+				lineageTag: f6389081-2c94-47c0-8101-8a4d2295a36c
+				sourceLineageTag: residences_principales_de_1919_a_1945
+				summarizeBy: sum
+				sourceColumn: residences_principales_de_1919_a_1945
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column residences_principales_de_1946_a_1970
+				dataType: double
+				lineageTag: 13f47cf5-733a-4823-b7fe-0185e576b085
+				sourceLineageTag: residences_principales_de_1946_a_1970
+				summarizeBy: sum
+				sourceColumn: residences_principales_de_1946_a_1970
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column residences_principales_de_1971_a_1990
+				dataType: double
+				lineageTag: d9049403-9238-4373-bfc5-f96bdd82a9b8
+				sourceLineageTag: residences_principales_de_1971_a_1990
+				summarizeBy: sum
+				sourceColumn: residences_principales_de_1971_a_1990
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column residences_principales_de_1991_a_2005
+				dataType: double
+				lineageTag: 03effcd5-aeb4-4a96-85cd-913bbc23070f
+				sourceLineageTag: residences_principales_de_1991_a_2005
+				summarizeBy: sum
+				sourceColumn: residences_principales_de_1991_a_2005
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column residences_principales_apres_2006
+				dataType: double
+				lineageTag: b238dc67-ff5f-40da-ae8a-bbc7ab7cdf6f
+				sourceLineageTag: residences_principales_apres_2006
+				summarizeBy: sum
+				sourceColumn: residences_principales_apres_2006
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column residences_principales_les_plus_recentes
+				dataType: double
+				lineageTag: ada8b951-4711-4fcf-89ae-20261aea7d8a
+				sourceLineageTag: residences_principales_les_plus_recentes
+				summarizeBy: sum
+				sourceColumn: residences_principales_les_plus_recentes
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column taux_de_chauffage_electrique
+				dataType: double
+				lineageTag: 036aae12-6eaa-4f31-bf15-84ee992eb0ee
+				sourceLineageTag: taux_de_chauffage_electrique
+				summarizeBy: sum
+				sourceColumn: taux_de_chauffage_electrique
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column _source_file
+				dataType: string
+				isHidden
+				lineageTag: 154ee979-d6da-4129-841a-798e0d461e17
+				sourceLineageTag: _source_file
+				summarizeBy: none
+				sourceColumn: _source_file
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			partition fact_electricity_consumption = entity
+				mode: directLake
+				source
+					entityName: fact_electricity_consumption
+					schemaName: facts
+					expressionSource: 'DirectLake - lh_energy_gold'
+
+			changedProperty = Description
+
+		table fact_electricity_production
+			lineageTag: e3d9314f-0ce4-4075-b99e-862c426ae31d
+			sourceLineageTag: [facts].[fact_electricity_production]
+
+			/// Puissance moyenne consommée
+			measure 'Average Electricity Demand (MW)' =
+					
+					AVERAGE(fact_electricity_production[consumption_mw])
+				formatString: #,0.00
+				displayFolder: Electricity Demand
+				lineageTag: 2360ae59-256f-45ba-b7f7-ced12dd3774e
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			measure 'Peak Electricity Demand (MW)' =
+					
+					MAX(fact_electricity_production[consumption_mw])
+				formatString: #,0.00
+				displayFolder: Electricity Demand
+				lineageTag: e8f36bf7-4fca-49ee-92ac-fec1a83f5457
+
+				changedProperty = Name
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			measure 'Minimum Electricity Demand (MW)' =
+					
+					MIN(fact_electricity_production[consumption_mw])
+				formatString: #,0.00
+				displayFolder: Electricity Demand
+				lineageTag: 0d83d22f-aec4-4a51-83ed-da54fb77fece
+
+				changedProperty = Name
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			/// Production nucléaire moyenne
+			measure 'Average Nuclear Power (MW)' =
+					
+					AVERAGE(fact_electricity_production[nuclear_mw])
+				formatString: #,0.00
+				displayFolder: Energy Generation
+				lineageTag: be2b676d-f17d-4d2b-b2e4-aa21e65cf097
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			/// Production éolienne moyenne
+			measure 'Average Wind Power (MW)' =
+					
+					AVERAGE(fact_electricity_production[wind_mw])
+				formatString: #,0.00
+				displayFolder: Energy Generation
+				lineageTag: 7a7235e3-9c9c-49de-9cd3-fce5b675dfbd
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			/// Production solaire moyenne
+			measure 'Average Solar Power (MW)' =
+					
+					AVERAGE(fact_electricity_production[solar_mw])
+				formatString: #,0.00
+				displayFolder: Energy Generation
+				lineageTag: e8f59cc6-d65c-4280-a1d3-f464aebb5aa9
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			measure 'Average Hydro Power (MW)' =
+					
+					AVERAGE(fact_electricity_production[hydro_mw])
+				formatString: #,0.00
+				displayFolder: Energy Generation
+				lineageTag: c718aefe-cf01-40d3-b483-0461b567ce33
+
+				changedProperty = Name
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			/// Production électrique totale moyenne
+			measure 'Average Total Generation (MW)' =
+					
+					AVERAGEX(
+					    fact_electricity_production,
+					    fact_electricity_production[nuclear_mw] +
+					    fact_electricity_production[wind_mw] +
+					    fact_electricity_production[solar_mw] +
+					    fact_electricity_production[hydro_mw] +
+					    fact_electricity_production[gas_mw] +
+					    fact_electricity_production[coal_mw] +
+					    fact_electricity_production[oil_mw] +
+					    fact_electricity_production[bioenergy_mw]
+					)
+				formatString: #,0.00
+				displayFolder: Energy Generation
+				lineageTag: 16e36f12-e873-4047-ae58-8d5520f0078e
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			/// Production éolienne, solaire et hydraulique moyenne
+			measure 'Average Wind Solar Hydro Power (MW)' =
+					
+					AVERAGEX(
+					    fact_electricity_production,
+					    fact_electricity_production[wind_mw] +
+					    fact_electricity_production[solar_mw] +
+					    fact_electricity_production[hydro_mw]
+					)
+				formatString: #,0.00
+				displayFolder: Energy Generation
+				lineageTag: abd1ca03-2013-43f6-a2aa-8910ddb46beb
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			/// Production éolienne, solaire et hydraulique moyenne
+			measure 'Wind Solar Hydro Share (%)' =
+					
+					DIVIDE(
+					    [Average Wind Solar Hydro Power (MW)],
+					    [Average Total Generation (MW)]
+					)
+				formatString: 0.00%
+				displayFolder: Energy Mix
+				lineageTag: 1e97a8c8-81f2-4805-80af-3353f2080409
+
+				changedProperty = Name
+
+				changedProperty = FormatString
+
+				changedProperty = Description
+
+				changedProperty = DisplayFolder
+
+				annotation PBI_FormatHint = {"isCustom":true}
+
+			/// Part du nucléaire
+			measure 'Nuclear Share (%)' =
+					
+					DIVIDE(
+					    [Average Nuclear Power (MW)],
+					    [Average Total Generation (MW)]
+					)
+				formatString: 0.00%
+				displayFolder: Energy Mix
+				lineageTag: fe7715a9-172b-45f8-a733-12bc1deafd34
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+				annotation PBI_FormatHint = {"isCustom":true}
+
+			/// Intensité carbone moyenne
+			measure 'Average Carbon Intensity (gCO2/kWh)' =
+					
+					AVERAGE(
+					    fact_electricity_production[carbon_intensity_gco2_kwh]
+					)
+				formatString: #,0.00
+				displayFolder: Carbon Intensity
+				lineageTag: 2bea3060-ca97-4aca-b49c-7be83caa2bd7
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			/// Nombre d'observations RTE
+			measure 'RTE Observations' =
+					
+					COUNTROWS(fact_electricity_production)
+				formatString: #,0
+				displayFolder: Data Quality
+				lineageTag: a5aa124b-b46b-491e-8081-f7450e9fc0b7
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			/// Nombre de mesures réelles de consommation
+			measure 'Actual Demand Observations' =
+					
+					COUNT(fact_electricity_production[consumption_mw])
+				formatString: #,0
+				displayFolder: Data Quality
+				lineageTag: b41cfd71-8279-490f-87f2-8143936ece20
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			/// Nombre d'observations de production complètes
+			measure 'Complete Generation Observations' =
+					
+					COUNTROWS(
+					    FILTER(
+					        fact_electricity_production,
+					        NOT ISBLANK(fact_electricity_production[nuclear_mw]) &&
+					        NOT ISBLANK(fact_electricity_production[wind_mw]) &&
+					        NOT ISBLANK(fact_electricity_production[solar_mw]) &&
+					        NOT ISBLANK(fact_electricity_production[hydro_mw]) &&
+					        NOT ISBLANK(fact_electricity_production[gas_mw]) &&
+					        NOT ISBLANK(fact_electricity_production[coal_mw]) &&
+					        NOT ISBLANK(fact_electricity_production[oil_mw]) &&
+					        NOT ISBLANK(fact_electricity_production[bioenergy_mw])
+					    )
+					) + 0
+				formatString: 0
+				displayFolder: Data Quality
+				lineageTag: 19a65fe4-f632-4481-85c0-4ffba5b78798
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = DisplayFolder
+
+			/// Consommation d'électricité estimée en MWh
+			measure 'Estimated Electricity Demand (MWh)' =
+					
+					SUM(fact_electricity_production[consumption_mw]) * 0.5
+				formatString: 0.00
+				displayFolder: Electricity Demand
+				lineageTag: 5c832938-10fa-43df-8e1b-0560e8221d2e
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			/// Share of gas, coal, oil and bioenergy in total generation.
+			measure 'Other Generation Share (%)' =
+					
+					IF(
+					    [Average Total Generation (MW)] > 0,
+					    1 - [Nuclear Share (%)] - [Wind Solar Hydro Share (%)]
+					)
+				formatString: 0.00%
+				displayFolder: Energy Mix
+				lineageTag: 8c22c12d-c425-4c25-82a7-75905d8c5860
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+				annotation PBI_FormatHint = {"isCustom":true}
+
+			column date_key
+				dataType: int64
+				isHidden
+				formatString: 0
+				lineageTag: 1c300a0f-859d-4d96-946d-da4ad214224d
+				sourceLineageTag: date_key
+				summarizeBy: none
+				sourceColumn: date_key
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column timestamp_utc
+				dataType: dateTime
+				formatString: General Date
+				lineageTag: 4b187764-45d8-48f4-9dc2-5a05412625ce
+				sourceLineageTag: timestamp_utc
+				summarizeBy: none
+				sourceColumn: timestamp_utc
+
+				annotation SummarizationSetBy = Automatic
+
+			column date_local
+				dataType: dateTime
+				formatString: General Date
+				lineageTag: 566793db-6704-43e9-87f8-7ed49c6db70f
+				sourceLineageTag: date_local
+				summarizeBy: none
+				sourceColumn: date_local
+
+				annotation SummarizationSetBy = Automatic
+
+			column time_local
+				dataType: string
+				lineageTag: e2c1284d-4937-41a5-bedf-a018a4096946
+				sourceLineageTag: time_local
+				summarizeBy: none
+				sourceColumn: time_local
+
+				annotation SummarizationSetBy = Automatic
+
+			column perimeter
+				dataType: string
+				lineageTag: b86c7915-bad1-4c1d-b42a-b3605256b03e
+				sourceLineageTag: perimeter
+				summarizeBy: none
+				sourceColumn: perimeter
+
+				annotation SummarizationSetBy = Automatic
+
+			column data_status
+				dataType: string
+				lineageTag: a9bc745d-7b4d-44bc-a2bb-8f256b653451
+				sourceLineageTag: data_status
+				summarizeBy: none
+				sourceColumn: data_status
+
+				annotation SummarizationSetBy = Automatic
+
+			column has_actual_consumption
+				dataType: boolean
+				formatString: """TRUE"";""TRUE"";""FALSE"""
+				lineageTag: dd82017c-2f04-4c92-8fdf-bec7569162e7
+				sourceLineageTag: has_actual_consumption
+				summarizeBy: none
+				sourceColumn: has_actual_consumption
+
+				annotation SummarizationSetBy = Automatic
+
+			column consumption_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: 57c3540d-df6e-4c5f-b514-8d51387012a6
+				sourceLineageTag: consumption_mw
+				summarizeBy: sum
+				sourceColumn: consumption_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column forecast_d0_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: e444633e-2797-41bf-8a22-4ae28ad0d217
+				sourceLineageTag: forecast_d0_mw
+				summarizeBy: sum
+				sourceColumn: forecast_d0_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column forecast_d1_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: 79cbf4d2-69bc-4898-a855-8dd5856026bf
+				sourceLineageTag: forecast_d1_mw
+				summarizeBy: sum
+				sourceColumn: forecast_d1_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column nuclear_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: ea97908f-90b8-43ff-a8e0-d4e34fdcb2d3
+				sourceLineageTag: nuclear_mw
+				summarizeBy: sum
+				sourceColumn: nuclear_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column wind_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: 1782a679-37fa-4cdd-9d69-d2b232b60e6e
+				sourceLineageTag: wind_mw
+				summarizeBy: sum
+				sourceColumn: wind_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column solar_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: 71546542-db34-4455-a882-1ef9230b9596
+				sourceLineageTag: solar_mw
+				summarizeBy: sum
+				sourceColumn: solar_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column hydro_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: b1e7429b-b377-4b47-b474-c71698be246e
+				sourceLineageTag: hydro_mw
+				summarizeBy: sum
+				sourceColumn: hydro_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column gas_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: f5af0b49-6f80-43f8-a8a3-f82a659d226a
+				sourceLineageTag: gas_mw
+				summarizeBy: sum
+				sourceColumn: gas_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column coal_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: 9b4f067f-f41a-4ace-875b-9249ca307684
+				sourceLineageTag: coal_mw
+				summarizeBy: sum
+				sourceColumn: coal_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column oil_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: b7578518-62af-4876-8bad-b8dfe1404eed
+				sourceLineageTag: oil_mw
+				summarizeBy: sum
+				sourceColumn: oil_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column bioenergy_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: fadc3f03-7671-4c4f-9f7d-fc0a6ee4f51d
+				sourceLineageTag: bioenergy_mw
+				summarizeBy: sum
+				sourceColumn: bioenergy_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column pumping_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: c5b99fe3-4f2f-4520-800e-608b1975e018
+				sourceLineageTag: pumping_mw
+				summarizeBy: sum
+				sourceColumn: pumping_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column physical_exchange_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: d75d0b84-3739-4d75-a589-86f0d315e71a
+				sourceLineageTag: physical_exchange_mw
+				summarizeBy: sum
+				sourceColumn: physical_exchange_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column commercial_exchange_uk_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: 65f4e0d6-ab0a-41c0-a67e-c3efa7eaa2e4
+				sourceLineageTag: commercial_exchange_uk_mw
+				summarizeBy: sum
+				sourceColumn: commercial_exchange_uk_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column commercial_exchange_spain_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: 71c56a6e-cf10-440e-8063-7aa10c432007
+				sourceLineageTag: commercial_exchange_spain_mw
+				summarizeBy: sum
+				sourceColumn: commercial_exchange_spain_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column commercial_exchange_italy_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: 1e9aa339-3499-4bed-967e-ccbce0086d3e
+				sourceLineageTag: commercial_exchange_italy_mw
+				summarizeBy: sum
+				sourceColumn: commercial_exchange_italy_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column commercial_exchange_switzerland_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: a547eff8-25b8-4f73-88aa-b58ec66faf49
+				sourceLineageTag: commercial_exchange_switzerland_mw
+				summarizeBy: sum
+				sourceColumn: commercial_exchange_switzerland_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column commercial_exchange_germany_belgium_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: 2288304b-738b-421d-a267-02626a671e20
+				sourceLineageTag: commercial_exchange_germany_belgium_mw
+				summarizeBy: sum
+				sourceColumn: commercial_exchange_germany_belgium_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column oil_tac_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: f7e42352-749e-492b-a420-a92f6c894b89
+				sourceLineageTag: oil_tac_mw
+				summarizeBy: sum
+				sourceColumn: oil_tac_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column oil_cogeneration_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: adac1414-b0e3-48cb-97e8-a60689c695d3
+				sourceLineageTag: oil_cogeneration_mw
+				summarizeBy: sum
+				sourceColumn: oil_cogeneration_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column oil_other_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: 273acb6f-00e4-4501-96a9-4d39da45a4c9
+				sourceLineageTag: oil_other_mw
+				summarizeBy: sum
+				sourceColumn: oil_other_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column gas_tac_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: d4395f77-eb02-4786-8774-291cbd8c16e7
+				sourceLineageTag: gas_tac_mw
+				summarizeBy: sum
+				sourceColumn: gas_tac_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column gas_cogeneration_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: d42a0bb1-f0c7-426a-ba7f-e06f6fd23262
+				sourceLineageTag: gas_cogeneration_mw
+				summarizeBy: sum
+				sourceColumn: gas_cogeneration_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column gas_ccg_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: ee937547-aad1-4bee-b362-50241fbb5307
+				sourceLineageTag: gas_ccg_mw
+				summarizeBy: sum
+				sourceColumn: gas_ccg_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column gas_other_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: 0edadb61-3d4e-4720-be92-5c594740a110
+				sourceLineageTag: gas_other_mw
+				summarizeBy: sum
+				sourceColumn: gas_other_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column hydro_run_of_river_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: 833c935a-fa19-4aac-993d-cdcb8b5f7909
+				sourceLineageTag: hydro_run_of_river_mw
+				summarizeBy: sum
+				sourceColumn: hydro_run_of_river_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column hydro_lakes_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: 1cce31ff-2164-435e-be89-7e8c28fb40ab
+				sourceLineageTag: hydro_lakes_mw
+				summarizeBy: sum
+				sourceColumn: hydro_lakes_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column hydro_pumped_storage_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: c118a284-c82f-481e-b0f6-59232beb74d4
+				sourceLineageTag: hydro_pumped_storage_mw
+				summarizeBy: sum
+				sourceColumn: hydro_pumped_storage_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column bioenergy_waste_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: 1e41f485-d99d-41d4-bfa7-9905112a39b2
+				sourceLineageTag: bioenergy_waste_mw
+				summarizeBy: sum
+				sourceColumn: bioenergy_waste_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column bioenergy_biomass_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: 0d83320b-4024-45b3-a84f-045eaea91f11
+				sourceLineageTag: bioenergy_biomass_mw
+				summarizeBy: sum
+				sourceColumn: bioenergy_biomass_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column bioenergy_biogas_mw
+				dataType: int64
+				formatString: 0
+				lineageTag: 128a4e84-acd5-470c-bca9-88d5bfc27938
+				sourceLineageTag: bioenergy_biogas_mw
+				summarizeBy: sum
+				sourceColumn: bioenergy_biogas_mw
+
+				annotation SummarizationSetBy = Automatic
+
+			column carbon_intensity_gco2_kwh
+				dataType: int64
+				formatString: 0
+				lineageTag: ed90ccbf-ce6e-436c-b388-ea57046e4938
+				sourceLineageTag: carbon_intensity_gco2_kwh
+				summarizeBy: sum
+				sourceColumn: carbon_intensity_gco2_kwh
+
+				annotation SummarizationSetBy = Automatic
+
+			column _source_file
+				dataType: string
+				isHidden
+				lineageTag: 30d86bf6-c881-4e6a-8047-0729acfa93fb
+				sourceLineageTag: _source_file
+				summarizeBy: none
+				sourceColumn: _source_file
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			partition fact_electricity_production = entity
+				mode: directLake
+				source
+					entityName: fact_electricity_production
+					schemaName: facts
+					expressionSource: 'DirectLake - lh_energy_gold'
+
+		table fact_gas_consumption
+			lineageTag: 9ac43113-537e-4f94-827f-32b350be8615
+			sourceLineageTag: [facts].[fact_gas_consumption]
+
+			/// Consommation totale de gaz (MWh)
+			measure 'Total Gas Consumption (MWh)' =
+					
+					SUM(fact_gas_consumption[gas_consumption_mwh])
+				formatString: #,0.00
+				displayFolder: Gas Consumption
+				lineageTag: d03b611b-24ee-4438-91de-d6f4c2de4791
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			/// Consommation totale de gaz (GWh)
+			measure 'Total Gas Consumption (GWh)' =
+					
+					DIVIDE([Total Gas Consumption (MWh)], 1000)
+				formatString: #,0.00
+				displayFolder: Gas Consumption
+				lineageTag: 1ebf433a-c38e-4594-8957-d680f341f6db
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			/// Nombre de points de livraison
+			measure 'Gas Delivery Points' =
+					
+					IF(
+					    HASONEVALUE(dim_year[year_key]),
+					    SUM(fact_gas_consumption[delivery_point_count])
+					)
+				formatString: #,0
+				displayFolder: Delivery Points
+				lineageTag: 75dc58fd-bca8-4307-9c0f-0fc7e71df5ac
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			/// Consommation moyenne par point de livraison
+			measure 'Average Gas Consumption per Delivery Point (MWh)' =
+					
+					DIVIDE(
+					    [Total Gas Consumption (MWh)],
+					    [Gas Delivery Points]
+					)
+				formatString: #,0.00
+				displayFolder: Delivery Points
+				lineageTag: 7e0a8050-ca91-4858-b9fe-b9a9f805a507
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			/// Nombre d'enregistrements GRDF
+			measure 'GRDF Records' =
+					
+					COUNTROWS(fact_gas_consumption)
+				formatString: 0
+				displayFolder: Data Quality
+				lineageTag: 47a76dee-e8f9-4148-a16f-68b2dca96abe
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = DisplayFolder
+
+				changedProperty = FormatString
+
+			column year_key
+				dataType: int64
+				isHidden
+				formatString: 0
+				lineageTag: b580a367-8513-41de-b5e9-907b00368e04
+				sourceLineageTag: year_key
+				summarizeBy: none
+				sourceColumn: year_key
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column region_key
+				dataType: string
+				isHidden
+				lineageTag: 4b4cfa13-173b-4f50-9f8c-4635ee783b83
+				sourceLineageTag: region_key
+				summarizeBy: none
+				sourceColumn: region_key
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column activity_key
+				dataType: string
+				isHidden
+				lineageTag: 97ab3779-eb8f-461a-81b2-41897692f943
+				sourceLineageTag: activity_key
+				summarizeBy: none
+				sourceColumn: activity_key
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column gas_consumption_mwh
+				dataType: double
+				lineageTag: 02901a2a-3242-471a-b957-278b9c79f0fd
+				sourceLineageTag: gas_consumption_mwh
+				summarizeBy: sum
+				sourceColumn: gas_consumption_mwh
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column delivery_point_count
+				dataType: int64
+				formatString: 0
+				lineageTag: 041361f8-4910-4e70-b44a-f91e3e42b7bb
+				sourceLineageTag: delivery_point_count
+				summarizeBy: sum
+				sourceColumn: delivery_point_count
+
+				annotation SummarizationSetBy = Automatic
+
+			column suppressed_iris_count
+				dataType: int64
+				formatString: 0
+				lineageTag: e5faedb8-7172-4dba-b651-5d9c7ca1b736
+				sourceLineageTag: suppressed_iris_count
+				summarizeBy: sum
+				sourceColumn: suppressed_iris_count
+
+				annotation SummarizationSetBy = Automatic
+
+			column _source_file
+				dataType: string
+				isHidden
+				lineageTag: 285949a8-67ad-4ddf-b239-44d363218bc3
+				sourceLineageTag: _source_file
+				summarizeBy: none
+				sourceColumn: _source_file
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			partition fact_gas_consumption = entity
+				mode: directLake
+				source
+					entityName: fact_gas_consumption
+					schemaName: facts
+					expressionSource: 'DirectLake - lh_energy_gold'
+
+		table fact_weather
+			lineageTag: b1365ace-5bdc-43dd-8074-bfd37a70e233
+			sourceLineageTag: [facts].[fact_weather]
+
+			/// Calculates the average observed air temperature
+			/// in degrees Celsius within the current filter context.
+			measure 'Average Temperature (°C)' =
+					
+					AVERAGE(fact_weather[temperature_c])
+				formatString: 0.00
+				displayFolder: Temperature
+				lineageTag: c699ff64-da5e-4ccb-a46b-adf01d67b930
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			measure 'Minimum Temperature (°C)' =
+					
+					MIN(fact_weather[temperature_c])
+				formatString: 0.00
+				displayFolder: Temperature
+				lineageTag: 9743464e-3103-461d-a6a7-31279bb4b196
+
+				changedProperty = Name
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			measure 'Maximum Temperature (°C)' =
+					
+					MAX(fact_weather[temperature_c])
+				formatString: 0.00
+				displayFolder: Temperature
+				lineageTag: 3d585d8f-bae8-40f1-8f3c-cb82b4a24787
+
+				changedProperty = Name
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			measure 'Average Humidity (%)' =
+					
+					AVERAGE(fact_weather[relative_humidity_pct])
+				formatString: 0.00
+				displayFolder: Weather Conditions
+				lineageTag: c141b59a-48d8-4559-b16b-d47ebd1e5d08
+
+				changedProperty = Name
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			measure 'Total Precipitation (mm)' =
+					
+					SUM(fact_weather[precipitation_mm])
+				formatString: 0.00
+				displayFolder: Weather Conditions
+				lineageTag: a8aab613-080c-4c89-bc77-c7011a49d47e
+
+				changedProperty = Name
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			measure 'Average Wind Speed (km/h)' =
+					
+					AVERAGE(fact_weather[wind_speed_kmh])
+				formatString: 0.00
+				displayFolder: Weather Conditions
+				lineageTag: c016dbef-1bbc-4358-9e9e-ea3ada482760
+
+				changedProperty = Name
+
+				changedProperty = FormatString
+
+				changedProperty = DisplayFolder
+
+			/// Nombre d'observations
+			measure 'Weather Observations' =
+					
+					COUNTROWS(fact_weather)
+				formatString: 0
+				displayFolder: Data Quality
+				lineageTag: 48e0cfb0-7984-4ae9-919d-f5b4fb6ab79e
+
+				changedProperty = Name
+
+				changedProperty = Description
+
+				changedProperty = DisplayFolder
+
+			column date_key
+				dataType: int64
+				isHidden
+				formatString: 0
+				lineageTag: 8e3b10f8-3490-42fb-9c65-ddedc03316c2
+				sourceLineageTag: date_key
+				summarizeBy: none
+				sourceColumn: date_key
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column city_key
+				dataType: string
+				isHidden
+				lineageTag: d52b5e37-49b0-4e44-aa7b-4e2458087124
+				sourceLineageTag: city_key
+				summarizeBy: none
+				sourceColumn: city_key
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			column timestamp_utc
+				dataType: dateTime
+				formatString: General Date
+				lineageTag: 4a4592a4-63d9-453f-b0d2-ec795b05a654
+				sourceLineageTag: timestamp_utc
+				summarizeBy: none
+				sourceColumn: timestamp_utc
+
+				annotation SummarizationSetBy = Automatic
+
+			column temperature_c
+				dataType: double
+				lineageTag: bb566ca6-1abb-4690-86f3-dbd1b35ab07e
+				sourceLineageTag: temperature_c
+				summarizeBy: sum
+				sourceColumn: temperature_c
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column relative_humidity_pct
+				dataType: int64
+				formatString: 0
+				lineageTag: e771b415-aa35-4efd-8706-017e4ed65e72
+				sourceLineageTag: relative_humidity_pct
+				summarizeBy: sum
+				sourceColumn: relative_humidity_pct
+
+				annotation SummarizationSetBy = Automatic
+
+			column precipitation_mm
+				dataType: double
+				lineageTag: a922e607-96ec-4e3a-b743-0bf59217293f
+				sourceLineageTag: precipitation_mm
+				summarizeBy: sum
+				sourceColumn: precipitation_mm
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column wind_speed_kmh
+				dataType: double
+				lineageTag: 2ee11868-b654-4e7c-9bbc-545a1345ea0e
+				sourceLineageTag: wind_speed_kmh
+				summarizeBy: sum
+				sourceColumn: wind_speed_kmh
+
+				annotation SummarizationSetBy = Automatic
+
+				annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+			column _source_file
+				dataType: string
+				isHidden
+				lineageTag: faf13070-5d58-427b-a7d2-8253f8b57e93
+				sourceLineageTag: _source_file
+				summarizeBy: none
+				sourceColumn: _source_file
+
+				changedProperty = IsHidden
+
+				annotation SummarizationSetBy = Automatic
+
+			partition fact_weather = entity
+				mode: directLake
+				source
+					entityName: fact_weather
+					schemaName: facts
+					expressionSource: 'DirectLake - lh_energy_gold'
+
+		relationship 1a0a0552-47d0-ae47-e7f7-c30524a867af
+			fromColumn: fact_weather.city_key
+			toColumn: dim_city.city_key
+
+		relationship 32e89a98-e554-5009-5686-45b3140d3b0a
+			fromColumn: fact_weather.date_key
+			toColumn: dim_date.date_key
+
+		relationship 157273f2-e6b3-a320-0175-8c9a01769b40
+			fromColumn: fact_electricity_production.date_key
+			toColumn: dim_date.date_key
+
+		relationship 145e5419-b8f1-9586-5434-c7cf0d34b5cf
+			fromColumn: fact_gas_consumption.year_key
+			toColumn: dim_year.year_key
+
+		relationship e9ca48ea-ca8e-c5d3-5c45-a9b2fe02c893
+			fromColumn: fact_gas_consumption.region_key
+			toColumn: dim_region.region_key
+
+		relationship 3ebe00a3-78fc-a7f4-7203-4037bb9a92b1
+			fromColumn: fact_gas_consumption.activity_key
+			toColumn: dim_activity.activity_key
+
+		relationship 3a26f758-f893-80fe-30cd-a123a4199c70
+			fromColumn: fact_electricity_consumption.year_key
+			toColumn: dim_year.year_key
+
+		relationship f0264cdb-fb69-4e3c-9a05-ae4d8bc334bf
+			fromColumn: fact_electricity_consumption.region_key
+			toColumn: dim_region.region_key
+
+		relationship 6a03e4f5-24ec-5202-b230-b448b12873ff
+			fromColumn: fact_electricity_consumption.activity_key
+			toColumn: dim_activity.activity_key
+
+		relationship c6ab7e7e-ab38-4a4a-30d7-a2db87729fbb
+			fromColumn: dim_date.year
+			toColumn: dim_year.year_key
+
+		expression 'DirectLake - lh_energy_gold' =
+				let
+				    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/${FABRIC_WORKSPACE_ID}/${GOLD_LAKEHOUSE_ID}", [HierarchicalNavigation=true])
+				in
+				    Source
+			lineageTag: fbbab89d-d3df-461f-b6cc-fde227eff12d
+
+			annotation PBI_IncludeFutureArtifacts = False
+
+		annotation __PBI_TimeIntelligenceEnabled = 1
+
+		annotation PBI_QueryOrder = ["DirectLake - lh_energy_gold"]
+
+		annotation __LastRPTime = 134431078341095460
+
+		annotation PBI_ProTooling = ["DirectLakeOnOneLakeInWeb","WebModelingEdit","DaxQueryView_Desktop","TMDLView_Desktop"]
+
