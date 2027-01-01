@@ -1,0 +1,78 @@
+name: Energy Data Platform - CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Validate Fabric pipeline definitions
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          files = sorted(Path("pipelines").rglob("*.json"))
+
+          if not files:
+              raise SystemExit("No pipeline definitions found")
+
+          for path in files:
+              definition = json.loads(path.read_text(encoding="utf-8"))
+
+              if definition.get("name") != path.stem:
+                  raise ValueError(f"Pipeline name mismatch: {path}")
+
+              if not definition.get("properties", {}).get("activities"):
+                  raise ValueError(f"No activities defined: {path}")
+
+              print(f"PASS: {path}")
+
+          print(f"Validated {len(files)} pipeline definitions")
+          PY
+
+      - name: Validate environment placeholders
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          config = Path("config/fabric.env.example")
+          declared = set(re.findall(
+              r"^([A-Z_][A-Z0-9_]*)=",
+              config.read_text(encoding="utf-8"),
+              re.MULTILINE
+          ))
+
+          for path in Path("pipelines").rglob("*.json"):
+              required = set(re.findall(
+                  r"\$\{([A-Z_][A-Z0-9_]*)\}",
+                  path.read_text(encoding="utf-8")
+              ))
+
+              missing = required - declared
+
+              if missing:
+                  raise ValueError(f"{path}: missing variables {missing}")
+
+              print(f"PASS: {path}")
+          PY
+
+      - name: Check Python syntax
+        run: python3 -m compileall -q scripts
